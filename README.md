@@ -48,9 +48,9 @@ Keputusan harga & produk (dari riset pasar di `reports/`, ringkasnya):
 
 Halaman khusus admin (tidak ditautkan dari halaman publik, `noindex`, dilarang di `robots.txt`). Tempel pesan WhatsApp dari pembeli → kode rakitan diurai, harga dihitung ulang dari `lamp-data.js`, pesanan disimpan di browser (localStorage) dengan alur status Baru → Konfirmasi → Tunggu bayar → Cetak → Dikirim → Selesai, tiap status punya balasan siap salin / buka chat WA. Unduh CSV untuk tab Pesanan di `ops/MahaKarya_Ops.xlsx` (sheet operasional, lihat bawah), unduh JSON sebagai cadangan. Pengaturan WhatsApp Business, label, alur, dan teks quick reply ada di `ops/wa-quick-replies.md`.
 
-## Sheet operasional (`ops/MahaKarya_Ops.xlsx` → Google Sheets)
+## Sheet operasional (Google Sheets)
 
-Satu workbook untuk semua pencatatan, dibuat oleh `python3 tools/build-ops-sheet.py ops/MahaKarya_Ops.xlsx` (openpyxl). Unggah ke Google Drive → buka dengan Google Spreadsheet → simpan sebagai Google Spreadsheet; semua rumus, dropdown, dan warna terbawa.
+Sumber kebenaran: Google Spreadsheet **MahaKarya Ops** di folder Drive "MahaKarya Studio – Operasional" (https://docs.google.com/spreadsheets/d/1dSSpiuqYTT7crhLIj1MgUk2jexxz-Jd3ZgaWkuW0Lnw/edit). Versi Sheets memakai ARRAYFORMULA/FILTER sehingga kolom rumus otomatis mengikuti baris baru. `ops/MahaKarya_Ops.xlsx` (dibuat oleh `python3 tools/build-ops-sheet.py`) adalah cadangan offline dengan isi yang sama, versi Excel/LibreOffice.
 
 | Tab | Isi | Diisi |
 |---|---|---|
