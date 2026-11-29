@@ -323,7 +323,7 @@
       const cur = catColor[kind + item.id] || list[0].id;
       const photo = photoOf(kind, item.id, cur);
       h +=
-        `<div class="pcard" data-card="${kind}:${item.id}"><div class="fig${photo ? " fig--photo" : ""}">${partFig(kind, item.id, cur, "cat" + kind + item.id)}${photo ? '<span class="fig__tag">Foto asli</span>' : ""}</div>` +
+        `<div class="pcard" data-card="${kind}:${item.id}"><div class="fig${photo ? " fig--photo" : ""}">${partFig(kind, item.id, cur, "cat" + kind + item.id)}${photo ? `<span class="fig__tag">${esc(D().photoLabel || "Foto asli")}</span>` : ""}</div>` +
         `<div class="meta"><h3>${esc(item.name)}</h3><small>${KIND_LABEL[kind]}</small></div><div class="price num"><b>${rp(item.price)}</b> / pcs</div>` +
         swatchesHtml(list, cur, `data-cat="${kind}:${item.id}"`) +
         `<button class="ghost" type="button" data-use="${kind}:${item.id}">Pakai di rakitan</button></div>`;
@@ -358,7 +358,9 @@
     const pr = price(cfg);
     const p = d.presets[edition];
     el.innerHTML =
-      `<div class="edisi__stage stage" style="--dim:1"><div class="wall"></div><div class="glow"></div><div class="lamp">${A.renderLamp(cfg, { uid: "ed", on: true, dim: 0.95, dims: true, cover: true })}</div></div>` +
+      (p.photo
+        ? `<div class="edisi__stage stage edisi__stage--photo"><img src="${esc(p.photo)}" width="864" height="1080" alt="Lampu Dhiyanra edisi ${esc(p.name)} menyala" loading="lazy" decoding="async" /><span class="fig__tag">${esc(d.photoLabel || "Foto asli")}</span></div>`
+        : `<div class="edisi__stage stage" style="--dim:1"><div class="wall"></div><div class="glow"></div><div class="lamp">${A.renderLamp(cfg, { uid: "ed", on: true, dim: 0.95, dims: true, cover: true })}</div></div>`) +
       `<div class="edisi__side">` +
       `<div class="edisi__list" role="radiogroup" aria-label="Pilih edisi">${d.presets.map((q, i) => {
         const c = presetCfg(i), qp = price(c), n = q.body.length + 2;
