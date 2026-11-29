@@ -73,6 +73,41 @@
     const arr = [k(cfg.head.shape) + k(cfg.head.color), ...cfg.body.map((b) => k(b.shape) + k(b.color)), k(cfg.base.shape) + k(cfg.base.color)];
     return "MK-" + arr.join("-") + (cfg.wiring === false ? "-TK" : "") + (cfg.led ? "-LED" : "");
   }
+  // Kebalikan code(): "MK-KERGAD-KUBBAT-KOTBAT[-TK][-LED]" → konfigurasi, atau null
+  function decodeCode(str) {
+    const parts = String(str || "").trim().toUpperCase().split("-").filter(Boolean);
+    if (parts[0] !== "MK") return null;
+    const led = parts.includes("LED"), wiring = !parts.includes("TK");
+    const segs = parts.slice(1).filter((x) => x !== "LED" && x !== "TK");
+    if (segs.length < 3 || segs.length > 2 + D().maxBodies) return null;
+    const k = (x) => x.slice(0, 3).toUpperCase();
+    const pick3 = (list, pre) => list.find((x) => k(x.id) === pre);
+    const part = (kind, seg) => {
+      const sh = pick3(listOf(kind), seg.slice(0, 3)), co = pick3(colorsOf(kind), seg.slice(3, 6));
+      return sh && co ? { shape: sh.id, color: co.id } : null;
+    };
+    const head = part("head", segs[0]), base = part("base", segs[segs.length - 1]);
+    const body = segs.slice(1, -1).map((x) => part("body", x));
+    if (!head || !base || body.some((b) => !b)) return null;
+    return { head, body, base, led, wiring };
+  }
+  // Tautan yang membuka konfigurator dengan rakitan ini
+  const shareUrl = (cfg) => {
+    const u = new URL(location.href);
+    u.search = "";
+    u.searchParams.set("kode", code(cfg));
+    if (cfg.zone) u.searchParams.set("zona", cfg.zone);
+    u.hash = "rakit";
+    return u.toString();
+  };
+  // Simpan rakitan di browser supaya bisa dilanjutkan nanti
+  const SAVE_KEY = "mks-rakit-v1";
+  let touched = false;
+  function persist() {
+    if (!touched) return;
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify({ head: state.head, body: state.body, base: state.base, led: state.led, wiring: state.wiring, zone: state.zone, gift: state.gift, t: Date.now() })); } catch {}
+    try { history.replaceState(null, "", shareUrl(state).replace(/#rakit$/, location.hash || "")); } catch {}
+  }
   // Indeks preset yang sama persis dengan konfigurasi, atau -1
   function presetIndex(cfg) {
     const same = (a, b) => a.shape === b.shape && a.color === b.color;
@@ -90,7 +125,13 @@
       `\n• Bola LED 5 W hangat: ${cfg.led ? "ya" : "tidak"}` +
       `\nPaket ${p.pkg.name} (${p.n} bagian) — ${rp(p.total)}` +
       (z ? `\nKirim ke ${z.label}, perkiraan ongkir ${rp(z.price)} → total ±${rp(p.total + z.price)}` : "") +
-      `\nTinggi ≈ ${A.totalCm(cfg).toFixed(0)} cm · produksi ${leadTimeOf(cfg)}\n\nNama: \nAlamat kirim: `
+      `\nTinggi ≈ ${A.totalCm(cfg).toFixed(0)} cm · produksi ${leadTimeOf(cfg)}` +
+      (cfg.gift && cfg.gift.on
+        ? `\n\n🎁 Kirim sebagai kado untuk: ${cfg.gift.to || "(nama penerima)"}` +
+          `\nPesan kartu: "${cfg.gift.msg || "(isi pesan)"}"` +
+          `\nTanpa harga di paket: ${cfg.gift.hide === false ? "tidak" : "ya"}` +
+          `\n\nNama pemesan: \nAlamat kirim (penerima): `
+        : `\n\nNama: \nAlamat kirim: `)
     );
   }
   const waLink = (msg) => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(msg)}`;
@@ -101,6 +142,7 @@
   state.wiring = true; // kit kelistrikan ber-SNI/K3L, bisa dilepas
   state.on = true;
   state.zone = C.shipping && C.shipping.zones[0] ? C.shipping.zones[0].id : null;
+  state.gift = { on: false, to: "", msg: "", hide: true };
   const hero = { cfg: sanitize(clone(D().presets[0])), on: true, dim: 1 };
   const catColor = {};
 
@@ -184,12 +226,19 @@
       (zones.length
         ? `<div class="ship"><label for="zone-select">Kirim ke</label><select id="zone-select">${zones.map((x) => `<option value="${esc(x.id)}"${z && x.id === z.id ? " selected" : ""}>${esc(x.label)} · ±${rp(x.price)}</option>`).join("")}</select><div class="ship__total"><span>Perkiraan total dengan ongkir</span><b class="num">±${rp(p.total + (z ? z.price : 0))}</b></div><small>${esc(C.shipping.note || "")}</small></div>`
         : "") +
+      `<div class="gift${state.gift.on ? " is-on" : ""}"><label class="gift__head"><input type="checkbox" id="gift-on" ${state.gift.on ? "checked" : ""}/> <span>🎁 Kirim sebagai kado</span><small>Kartu ucapan gratis, dikemas rapi, tanpa harga di paket</small></label>` +
+      (state.gift.on
+        ? `<div class="gift__fields"><input id="gift-to" type="text" maxlength="40" placeholder="Nama penerima" value="${esc(state.gift.to)}" /><textarea id="gift-msg" rows="2" maxlength="120" placeholder="Pesan di kartu (maks 120 huruf)">${esc(state.gift.msg)}</textarea><label class="gift__opt"><input type="checkbox" id="gift-hide" ${state.gift.hide === false ? "" : "checked"}/> Tanpa harga di paket</label></div>`
+        : "") +
+      `</div>` +
       `<div class="acts"><a class="btn btn--wa" id="wa-link" href="${waLink(waText(state))}" target="_blank" rel="noopener">Pesan via WhatsApp</a>` +
       `<small class="reply">${esc(C.replyPromise || "")}</small>` +
-      `<button class="btn btn--ghost-dark" type="button" id="copy-summary">Salin ringkasan</button>` +
+      `<div class="acts__row"><button class="btn btn--ghost-dark" type="button" id="share-link">Bagikan rakitan</button>` +
+      `<button class="btn btn--ghost-dark" type="button" id="copy-summary">Salin ringkasan</button></div>` +
       (pi < 0 ? `<button class="btn btn--ghost-dark" type="button" id="back-preset">Kembali ke preset populer</button>` : "") +
       `</div>` +
-      `<p class="note">Produksi <b>${esc(leadTimeOf(state))}</b>${pi >= 0 ? " (preset, bagian berstok)" : " (kombinasi custom dicetak khusus)"}. Bayar transfer bank / QRIS setelah konfirmasi.</p>`;
+      `<p class="note">Produksi <b>${esc(leadTimeOf(state))}</b>${pi >= 0 ? " (preset, bagian berstok)" : " (kombinasi custom dicetak khusus)"}. Bayar transfer bank / QRIS setelah konfirmasi.</p>` +
+      marketRow(pi >= 0 ? D().presets[pi] : null, "mkt--dark");
     // Bilah pesan di HP
     $("#orderbar").innerHTML =
       `<div class="orderbar__info"><span>${p.disc ? `<s class="num">${rp(anchorTotal)}</s>` : ""}<small>${p.disc ? `Hemat ${rp(p.disc)}` : `Paket ${esc(p.pkg.name)}`}</small></span><b class="num">${rp(p.total)}</b></div>` +
@@ -215,11 +264,21 @@
     renderControls();
     renderSummary();
     renderPreview();
+    persist();
   };
+  // Hanya perbarui tautan WA tanpa merender ulang (agar fokus di kolom kado tidak hilang)
+  function refreshWaLinks() {
+    const href = waLink(waText(state));
+    const a = $("#wa-link"); if (a) a.href = href;
+    const b = $("#orderbar a.btn--wa"); if (b) b.href = href;
+  }
 
   function renderHero() {
     $("#hero-lamp").innerHTML = A.renderLamp(hero.cfg, { uid: "hero", on: hero.on, dim: hero.dim, cover: true });
-    $("#hero-stage").style.setProperty("--dim", hero.on ? hero.dim : 0);
+    // Saat motion aktif, nyala lampu hero dikendalikan scroll (motion.js) sampai pengguna menyentuh saklar/dimmer
+    const st = $("#hero-stage");
+    const byScroll = document.documentElement.classList.contains("motion-on") && hero.on && !st.dataset.auto && !st.dataset.off;
+    if (!byScroll) st.style.setProperty("--dim", hero.on ? hero.dim : 0);
     const sw = $("#hero-switch");
     sw.setAttribute("aria-checked", hero.on);
     sw.lastChild.nodeValue = hero.on ? "Nyala" : "Mati";
@@ -231,7 +290,7 @@
   }
   function renderPresets() {
     $("#presets").innerHTML =
-      "<p>Mulai dari kombinasi favorit:</p>" +
+      "<p>Mulai dari kombinasi favorit:</p><div class=\"presets__row\">" +
       D()
         .presets.map((p, i) => {
           const n = p.body.length + 2;
@@ -239,7 +298,7 @@
           const pop = i === D().popularPreset;
           return `<button class="preset${pop ? " preset--pop" : ""}" type="button" data-preset="${i}">${pop ? '<span class="preset__flag">Paling populer</span>' : ""}${A.renderLamp(sanitize(clone(p)), { uid: "pr" + i, on: true, dim: 0.7, table: false, vb: "50 60 220 400" })}<b>${esc(p.name)}</b><small>${n} bagian · ${esc((D().packages[n] || {}).name || "")}</small><span class="preset__price num">${rp(pr.total)}${pr.disc ? ` <s>${rp(pr.parts + pr.wiring)}</s>` : ""}</span></button>`;
         })
-        .join("");
+        .join("") + "</div>";
   }
   function renderPackages() {
     $("#pkgs").innerHTML = Object.keys(D().packages)
@@ -274,8 +333,89 @@
     D().bases.forEach((x) => card("base", x));
     $("#catalog").innerHTML = h;
   }
+  /* ---------- Marketplace: Tokopedia, Shopee, TikTok Shop ---------- */
+  const MARKETS = [
+    // Menerima link toko penuh maupun link pendek dari tombol Bagikan (shp.ee, tk.tokopedia, vt.tiktok)
+    { id: "tokopedia", name: "Tokopedia", re: /\/\/([a-z0-9-]+\.)*tokopedia\.[a-z.]+\/[^/?#]+/i, bg: "#03ac0e" },
+    { id: "shopee", name: "Shopee", re: /\/\/([a-z0-9-]+\.)*(shopee\.[a-z.]+|shp\.ee)\/[^/?#]+/i, bg: "#ee4d2d" },
+    { id: "tiktok", name: "TikTok Shop", re: /\/\/([a-z0-9-]+\.)*tiktok\.[a-z.]+\/[^/?#]+/i, bg: "#111" },
+  ];
+  const storeUrl = (id) => { const m = MARKETS.find((x) => x.id === id); const u = C[id] || ""; return m && m.re.test(u) ? u : ""; };
+  // Baris "Beli lewat marketplace": link per edisi (preset.shop) bila ada, kalau tidak link toko
+  function marketRow(preset, cls) {
+    const items = MARKETS.map((m) => ({ m, url: (preset && preset.shop && preset.shop[m.id]) || storeUrl(m.id) })).filter((x) => x.url);
+    if (!items.length) return "";
+    return `<div class="mkt ${cls || ""}"><small>Lebih nyaman lewat marketplace? Harga sama, stok warna dicek dulu di WhatsApp.</small><div class="mkt__row">${items.map((x) => `<a class="mkt__btn" href="${esc(x.url)}" target="_blank" rel="noopener" style="--mk:${x.m.bg}"><i></i>${esc(x.m.name)}</a>`).join("")}</div></div>`;
+  }
+
+  /* ---------- Lima edisi ---------- */
+  let edition = D().popularPreset || 0;
+  function presetCfg(i) { return Object.assign(sanitize(clone(D().presets[i])), { wiring: true, led: false }); }
+  function renderEditions() {
+    const el = $("#edisi-app"); if (!el) return;
+    const d = D();
+    const cfg = presetCfg(edition);
+    const pr = price(cfg);
+    const p = d.presets[edition];
+    el.innerHTML =
+      `<div class="edisi__stage stage" style="--dim:1"><div class="wall"></div><div class="glow"></div><div class="lamp">${A.renderLamp(cfg, { uid: "ed", on: true, dim: 0.95, dims: true, cover: true })}</div></div>` +
+      `<div class="edisi__side">` +
+      `<div class="edisi__list" role="radiogroup" aria-label="Pilih edisi">${d.presets.map((q, i) => {
+        const c = presetCfg(i), qp = price(c), n = q.body.length + 2;
+        return `<label class="edisi__opt${i === edition ? " is-on" : ""}"><input type="radio" name="edisi" value="${i}" ${i === edition ? "checked" : ""}/><span class="edisi__sw"><i style="background:${A.shadeHex(c.head.color)}"></i>${c.body.map((x) => `<i style="background:${A.hexOf(x.color)}"></i>`).join("")}<i style="background:${A.hexOf(c.base.color)}"></i></span><span class="edisi__name"><b>${esc(q.name)}</b>${i === d.popularPreset ? '<em class="badge badge--pop">Paling populer</em>' : ""}<small>${n} bagian · Paket ${esc((d.packages[n] || {}).name || "")}</small></span><span class="edisi__price num">${rp(qp.total)}${qp.disc ? `<s>${rp(qp.parts + qp.wiring)}</s>` : ""}</span></label>`;
+      }).join("")}</div>` +
+      `<div class="edisi__detail">` +
+      `<h3>Edisi ${esc(p.name)}</h3><p class="edisi__story">${esc(p.story || "")}</p>` +
+      `<dl class="edisi__specs"><div><dt>Tinggi</dt><dd>≈ ${A.totalCm(cfg).toFixed(0)} cm</dd></div><div><dt>Kap</dt><dd>Ø 20 cm</dd></div><div><dt>Bobot</dt><dd>≈ ${A.totalKg(cfg).toFixed(1)} kg</dd></div><div><dt>Cocok untuk</dt><dd>${esc(p.room || "meja kerja")}</dd></div></dl>` +
+      `<ul class="edisi__mat"><li>PLA matte, lapis 0,2 mm, dicetak sesuai pesanan</li><li>Ulir cetak M20 di semua bagian, tanpa lem</li><li>${esc(d.wiringLabel)} (bisa dilepas)</li></ul>` +
+      `<div class="edisi__total"><div><small>Harga edisi, termasuk kit</small>${pr.disc ? `<s class="num">${rp(pr.parts + pr.wiring)}</s>` : ""}<b class="num">${rp(pr.total)}</b></div><span class="pill">Produksi ${esc(d.leadTime.preset)}</span></div>` +
+      `<div class="edisi__acts"><button class="btn btn--primary" type="button" data-edisi-order="${edition}">Pesan edisi ini</button><button class="btn btn--ghost" type="button" data-edisi-edit="${edition}">Ubah bagian</button></div>` +
+      marketRow(p, "mkt--light") +
+      `</div></div>`;
+  }
+  // Kartu pesan ringkas yang diulang di beberapa bagian
+  function renderOrderCards() {
+    const d = D(); const i = d.popularPreset || 0; const cfg = presetCfg(i); const pr = price(cfg); const m = minPackagePrice(3);
+    document.querySelectorAll("[data-ocard]").forEach((el, k) => {
+      el.innerHTML =
+        `<div class="ocard__fig">${A.renderLamp(cfg, { uid: "oc" + k, on: true, dim: 0.8, table: false, vb: "50 60 220 400" })}</div>` +
+        `<div class="ocard__body"><small>Mulai dari</small><b class="num">${rp(m.price)}</b><span>Edisi ${esc(d.presets[i].name)} ${rp(pr.total)} · produksi ${esc(d.leadTime.preset)} · bayar setelah konfirmasi WA</span></div>` +
+        `<div class="ocard__acts"><button class="btn btn--primary" type="button" data-edisi-order="${i}">Pesan edisi ${esc(d.presets[i].name)}</button><a class="btn btn--ghost" href="#rakit">Rakit sendiri</a></div>`;
+    });
+  }
+  // Mockup alur WA mengikuti edisi populer
+  function renderAlur() {
+    const d = D(); const i = d.popularPreset || 0; const cfg = presetCfg(i); const pr = price(cfg);
+    const z = C.shipping && C.shipping.zones[0];
+    document.querySelectorAll("[data-alur-code]").forEach((el) => (el.textContent = code(cfg)));
+    const lines = $("[data-alur-lines]"); if (lines) lines.innerHTML = pr.lines.map((l) => `• ${esc(l.label)} — ${esc(l.color.name)}`).join("<br />");
+    const pk = $("[data-alur-pkg]"); if (pk) pk.textContent = pr.pkg.name;
+    const prc = $("[data-alur-price]"); if (prc) prc.textContent = rp(pr.total);
+    const tot = $("[data-alur-total]"); if (tot) tot.textContent = rp(pr.total + (z ? z.price : 0));
+    const ph = $("[data-alur-photo]"); if (ph) ph.innerHTML = A.renderLamp(cfg, { uid: "alur", on: true, dim: 0.85, vb: "40 40 240 420" });
+    const rpl = $("[data-reply-inline]"); if (rpl) rpl.textContent = (C.replyPromise || "").toLowerCase();
+  }
+  // Geser untuk ganti warna badan di ilustrasi "Tiga bagian"
+  const EX = { head: { shape: "plisir", color: "gading" }, body: [{ shape: "bola", color: "salmon" }, { shape: "kubus", color: "zaitun" }], base: { shape: "bulat", color: "hitam" } };
+  const hex2rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, t) => "#" + a.map((v, i) => Math.round(v + (b[i] - v) * t).toString(16).padStart(2, "0")).join("");
+  function renderExploded(t) {
+    const cols = D().colors.filter((c) => c.stock !== false);
+    const cfg = sanitize(clone(EX));
+    if (t != null && cols.length > 1) {
+      const pos = t * (cols.length - 1), i = Math.min(cols.length - 2, Math.floor(pos)), f = pos - i;
+      cfg.body[0].hex = mix(hex2rgb(cols[i].hex), hex2rgb(cols[i + 1].hex), f);
+      const near = cols[Math.round(pos)];
+      const nm = $("#swipe-name"); if (nm) nm.textContent = `· ${near.name}`;
+    }
+    $("#exploded").innerHTML = A.renderLamp(cfg, { uid: "ex", on: false, explode: true, table: false, vb: "20 70 300 400" });
+  }
+
   function renderStatic() {
-    $("#exploded").innerHTML = A.renderLamp(sanitize({ head: { shape: "plisir", color: "gading" }, body: [{ shape: "bola", color: "salmon" }, { shape: "kubus", color: "zaitun" }], base: { shape: "bulat", color: "hitam" } }), { uid: "ex", on: false, explode: true, table: false, vb: "20 70 300 400" });
+    renderExploded(null);
+    renderEditions();
+    renderOrderCards();
+    renderAlur();
     $("#led-price-note").textContent = rp(D().ledPrice);
     $("#wiring-price-note").textContent = rp(D().wiringPrice);
     $("#wiring-label-note").textContent = D().wiringLabel;
@@ -287,8 +427,26 @@
     if (!t) return;
     const d = t.dataset;
     const D_ = D();
-    if (t.id === "hero-switch") { hero.on = !hero.on; return renderHero(); }
+    if (t.id === "hero-switch") { hero.on = !hero.on; $("#hero-stage").dataset.auto = "1"; return renderHero(); }
     if (t.id === "cfg-switch") { state.on = !state.on; return renderPreview(); }
+    if (t.closest("#rakit, #paket, #bagian")) touched = true;
+    if (t.id === "share-link") {
+      const url = shareUrl(state);
+      const text = `Lihat lampu rakitan ${code(state)} di ${C.brand}`;
+      if (navigator.share) return navigator.share({ title: C.brand, text, url }).catch(() => {});
+      return copyText(url, "Tautan rakitan disalin");
+    }
+    if (d.edisiOrder != null || d.edisiEdit != null) {
+      const i = +(d.edisiOrder ?? d.edisiEdit);
+      const p = sanitize(clone(D_.presets[i]));
+      Object.assign(state, { head: p.head, body: p.body, base: p.base });
+      touched = true;
+      renderAll();
+      const target = d.edisiOrder != null ? $("#summary") : $("#rakit");
+      target.scrollIntoView({ behavior: "smooth", block: d.edisiOrder != null ? "center" : "start" });
+      if (d.edisiEdit != null) $("#ctrl-wrap").open = true;
+      return toast(d.edisiOrder != null ? `Edisi ${p.name} siap dipesan` : `Edisi ${p.name} dimuat, ubah bagian mana pun`);
+    }
     if (t.id === "led-switch") { state.led = !state.led; return renderAll(); }
     if (t.id === "wiring-switch") { state.wiring = state.wiring === false; return renderAll(); }
     if (t.id === "back-preset") {
@@ -344,15 +502,34 @@
     if (d.copy) return copyText(d.copy, "Nomor disalin");
   });
   document.addEventListener("change", (e) => {
+    if (e.target.name === "edisi") { edition = +e.target.value; renderEditions(); }
     if (e.target.id === "zone-select") {
+      touched = true;
       state.zone = e.target.value;
       renderSummary();
+      persist();
     }
+    if (e.target.id === "gift-on") {
+      touched = true;
+      state.gift.on = e.target.checked;
+      renderSummary();
+      persist();
+      if (state.gift.on) $("#gift-to")?.focus();
+    }
+    if (e.target.id === "gift-hide") { state.gift.hide = e.target.checked; refreshWaLinks(); persist(); }
   });
   document.addEventListener("input", (e) => {
+    if (e.target.id === "swipe-range") { renderExploded(+e.target.value / 1000); return; }
+    if (e.target.id === "gift-to" || e.target.id === "gift-msg") {
+      touched = true;
+      state.gift[e.target.id === "gift-to" ? "to" : "msg"] = e.target.value;
+      refreshWaLinks();
+      persist();
+    }
     if (e.target.id === "hero-dim") {
       hero.dim = e.target.value / 100;
       hero.on = true;
+      $("#hero-stage").dataset.auto = "1";
       renderHero();
     }
   });
@@ -383,13 +560,16 @@
       a.target = "_blank";
       a.rel = "noopener";
     });
-    const links = { instagram: `https://instagram.com/${C.instagram}`, email: `mailto:${C.email}`, tokopedia: C.tokopedia, shopee: C.shopee };
+    const links = { instagram: `https://instagram.com/${C.instagram}`, email: `mailto:${C.email}`, tokopedia: C.tokopedia, shopee: C.shopee, tiktok: C.tiktok };
     document.querySelectorAll("[data-link]").forEach((a) => {
       a.href = links[a.dataset.link] || "#";
       // Sembunyikan link marketplace yang masih mengarah ke beranda marketplace (belum ada toko)
-      if (["tokopedia", "shopee"].includes(a.dataset.link)) a.hidden = !/\/\/(www\.)?(tokopedia|shopee)\.[a-z.]+\/[^/?#]+/i.test(links[a.dataset.link] || "");
+      if (MARKETS.some((m) => m.id === a.dataset.link)) a.hidden = !storeUrl(a.dataset.link);
     });
-    document.querySelectorAll("[data-marketplace]").forEach((el) => (el.hidden = [...el.querySelectorAll("a[data-link]")].every((a) => a.hidden)));
+    document.querySelectorAll("[data-marketplace]").forEach((el) => {
+      const col = el.closest("[data-marketplace-col]") || el;
+      el.hidden = [...col.querySelectorAll("a[data-link]")].filter((a) => MARKETS.some((m) => m.id === a.dataset.link)).every((a) => a.hidden);
+    });
     document.querySelectorAll("[data-wa-text]").forEach((el) => (el.textContent = "+" + C.whatsapp));
     document.querySelectorAll("[data-wa-copy]").forEach((el) => (el.dataset.copy = "+" + C.whatsapp));
     document.querySelectorAll("[data-ig]").forEach((el) => (el.textContent = "@" + C.instagram));
@@ -479,5 +659,30 @@
     renderAll();
   }
   refresh();
-  window.MKSLamp = { refresh, state, price, code };
+  // Buka dari tautan bagikan (?kode=…) atau pulihkan rakitan terakhir
+  (function restore() {
+    const q = new URLSearchParams(location.search);
+    const fromLink = q.get("kode") && decodeCode(q.get("kode"));
+    if (fromLink) {
+      Object.assign(state, fromLink);
+      const z = q.get("zona"); if (z && C.shipping.zones.some((x) => x.id === z)) state.zone = z;
+      touched = true;
+      refresh();
+      toast("Rakitan dari tautan dimuat");
+      setTimeout(() => $("#rakit").scrollIntoView({ behavior: "smooth", block: "start" }), 300);
+      return;
+    }
+    if (q.get("kode")) history.replaceState(null, "", location.pathname + location.hash);
+    try {
+      const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
+      if (saved && saved.head && saved.base && Array.isArray(saved.body)) {
+        const before = code(state);
+        Object.assign(state, { head: saved.head, body: saved.body, base: saved.base, led: !!saved.led, wiring: saved.wiring !== false, zone: saved.zone || state.zone, gift: { on: false, to: "", msg: "", hide: true, ...(saved.gift || {}) } });
+        sanitize(state);
+        refresh();
+        if (code(state) !== before) toast("Rakitan terakhirmu dipulihkan");
+      }
+    } catch {}
+  })();
+  window.MKSLamp = { refresh, state, price, code, decodeCode, shareUrl };
 })();

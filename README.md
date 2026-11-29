@@ -50,7 +50,7 @@ Halaman khusus admin (tidak ditautkan dari halaman publik, `noindex`, dilarang d
 
 ## Sheet operasional (Google Sheets)
 
-Sumber kebenaran: Google Spreadsheet **MahaKarya Ops** di folder Drive "MahaKarya Studio – Operasional" (https://docs.google.com/spreadsheets/d/1dSSpiuqYTT7crhLIj1MgUk2jexxz-Jd3ZgaWkuW0Lnw/edit). Versi Sheets memakai ARRAYFORMULA/FILTER sehingga kolom rumus otomatis mengikuti baris baru. `ops/MahaKarya_Ops.xlsx` (dibuat oleh `python3 tools/build-ops-sheet.py`) adalah cadangan offline dengan isi yang sama, versi Excel/LibreOffice.
+Sumber kebenaran: Google Spreadsheet **MahaKarya Ops** di folder Drive "MahaKarya Studio – Operasional" (https://docs.google.com/spreadsheets/d/1dSSpiuqYTT7crhLIj1MgUk2jexxz-Jd3ZgaWkuW0Lnw/edit). Versi Sheets memakai ARRAYFORMULA/FILTER sehingga kolom rumus otomatis mengikuti baris baru. `ops/MahaKarya_Ops.xlsx` (dibuat oleh `python3 tools/build-ops-sheet.py`) adalah cadangan offline dengan isi yang sama, versi Excel/LibreOffice. `ops/Operasional_MahaKarya.xlsx` adalah workbook versi sebelumnya (Dashboard, Pesanan, Kas, Stok, Kartu_Stok); tidak dipakai lagi.
 
 | Tab | Isi | Diisi |
 |---|---|---|
