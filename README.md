@@ -23,18 +23,18 @@ Keputusan harga & produk (dari riset pasar di `reports/`, ringkasnya):
 
 Tiga lampu jadi (Tetes, Berlian, Pilin) dengan foto studio, kamar, ruang tamu, dan video, di antara bagian "Kenapa rakitan" dan "Lima edisi". Data (nama, cerita, warna, bagian, harga, tinggi) dan catatan visualisasi ada di atas `assets/js/galeri.js`; media di `assets/img/produk/` (foto 1080×1350 + versi `-kecil`, video 540×960 tanpa suara + poster). Ganti file dengan nama yang sama untuk memperbarui foto. Sumber asli: folder Google Drive pemilik (PNG 2048 px, MP4 720×1280).
 
-## Render 3D bagian lampu (LAMP 01 — Dhiyanra)
+## Gambar bagian & edisi (LAMP 01 — Dhiyanra)
 
-Kartu "Bagian satuan" dan panggung "Lima edisi" memakai render 3D realistis dari
-`assets/img/parts/` (51 gambar bagian: kap × 2 warna, badan & alas × 5 warna, plus
-`edisi-*.jpg`). Bentuk dimodelkan dari ilustrasi di `assets/js/lamp-art.js`, bahan PLA
-matte dengan garis lapisan 0,2 mm. Label pojok gambar "Render 3D" diatur di
-`photoLabel` (`assets/js/lamp-data.js`).
+Kartu "Bagian satuan" dan panggung "Lima edisi" siap memakai gambar realistis
+(mis. hasil Higgsfield atau foto kamera). Simpan di `assets/img/parts/` lalu daftarkan di
+`assets/js/lamp-data.js`:
 
-- Render ulang (mis. setelah ganti warna di `COLORS`): `bash tools/render-parts.sh`
-  (butuh `blender` dan `ffmpeg`, ±1,5 jam di CPU 4 core).
-- Sudah punya foto kamera? Ganti file dengan nama yang sama, lalu ubah `photoLabel`
-  menjadi `"Foto asli"`.
+- Bagian: `photos["jenis:bentuk:warna"]`, nama file `jenis-bentuk-warna.jpg`, rasio 4:3.
+  Jenis `head` (plisir, kerucut, kotak × gading, putih), `body` (bola, kubus, cincin,
+  heksa, silinder) dan `base` (bulat, segitiga, kotak, bunga) × krem, hitam, bata,
+  zaitun, salmon. Total 51 gambar; bagian tanpa gambar tetap memakai ilustrasi.
+- Edisi: `presets[i].photo`, misalnya `assets/img/parts/edisi-kebun.jpg`, rasio 4:5.
+- Label pojok gambar diatur di `photoLabel`.
 - Vas (VASE 01 — Claretta) dan tray (TRAY 01 — Dayanara) belum ada di web.
 
 ## Isi halaman koleksi
