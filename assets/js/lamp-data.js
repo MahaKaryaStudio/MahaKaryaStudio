@@ -14,7 +14,6 @@
  * Tanpa foto, ilustrasi SVG dipakai. presets[].photo: gambar edisi rasio 4:5 (mis. "assets/img/parts/edisi-kebun.jpg"); kosong = ilustrasi.
  */
 window.MKS_LAMP = {
-  productName: "LAMP 01 — Dhiyanra",
   ledPrice: 25000,
   // Kit kelistrikan jadi (fitting E27, kabel 1,5 m, saklar, steker) dari produsen
   // yang komponennya bertanda SNI/K3L. Dijual sebagai baris terpisah agar lampu

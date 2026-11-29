@@ -15,7 +15,7 @@ window.MKS_GALERI = {
   items: [
     {
       id: "tetes",
-      name: "Tetes",
+      name: "Dhiyanra",
       tagline: "Kap tetes air, cahaya lembut kekuningan.",
       story: "Kap berbentuk tetesan menyebar cahaya merata seperti lampu minyak. Badan lampion bergaris dan badan bergelombang krem membuatnya tenang di meja samping tempat tidur.",
       colors: [{ name: "Gading", hex: "#f3e8d1" }, { name: "Pasir", hex: "#d9b98a" }, { name: "Krem", hex: "#efe3cb" }],
@@ -26,7 +26,7 @@ window.MKS_GALERI = {
     },
     {
       id: "berlian",
-      name: "Berlian",
+      name: "Claretta",
       tagline: "Kap jingga bersudut, nyala paling hangat.",
       story: "Kap dua kerucut berwarna jingga tembus cahaya memberi nyala oranye pekat, cocok untuk suasana sore. Badan silinder beralur dan alas kubah berwarna pasir.",
       colors: [{ name: "Jingga", hex: "#ea7f31" }, { name: "Pasir", hex: "#c9a77c" }],
@@ -37,7 +37,7 @@ window.MKS_GALERI = {
     },
     {
       id: "pilin",
-      name: "Pilin",
+      name: "Dayanara",
       tagline: "Kap terpilin, badan terakota dan zaitun.",
       story: "Kap heksagonal yang terpilin memecah cahaya jadi garis-garis lembut. Dua badan bergaris terakota dan zaitun di atas alas bertingkat; paling tinggi dan paling berwarna.",
       colors: [{ name: "Gading", hex: "#f3e8d1" }, { name: "Terakota", hex: "#c4673f" }, { name: "Zaitun", hex: "#6b7c4f" }],

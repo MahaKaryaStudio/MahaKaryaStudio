@@ -21,9 +21,9 @@ Keputusan harga & produk (dari riset pasar di `reports/`, ringkasnya):
 
 ## Galeri produk (`#galeri`)
 
-Tiga lampu jadi (Tetes, Berlian, Pilin) dengan foto studio, kamar, ruang tamu, dan video, di antara bagian "Kenapa rakitan" dan "Lima edisi". Data (nama, cerita, warna, bagian, harga, tinggi) dan catatan visualisasi ada di atas `assets/js/galeri.js`; media di `assets/img/produk/` (foto 1080×1350 + versi `-kecil`, video 540×960 tanpa suara + poster). Ganti file dengan nama yang sama untuk memperbarui foto. Sumber asli: folder Google Drive pemilik (PNG 2048 px, MP4 720×1280).
+Tiga lampu jadi (Dhiyanra, Claretta, Dayanara; id file lama: tetes, berlian, pilin) dengan foto studio, kamar, ruang tamu, dan video, di antara bagian "Kenapa rakitan" dan "Lima edisi". Data (nama, cerita, warna, bagian, harga, tinggi) dan catatan visualisasi ada di atas `assets/js/galeri.js`; media di `assets/img/produk/` (foto 1080×1350 + versi `-kecil`, video 540×960 tanpa suara + poster). Ganti file dengan nama yang sama untuk memperbarui foto. Sumber asli: folder Google Drive pemilik (PNG 2048 px, MP4 720×1280).
 
-## Gambar bagian & edisi (LAMP 01 — Dhiyanra)
+## Gambar bagian & edisi lampu rakitan
 
 Kartu "Bagian satuan" dan panggung "Lima edisi" siap memakai gambar realistis
 (mis. hasil Higgsfield atau foto kamera). Simpan di `assets/img/parts/` lalu daftarkan di
@@ -35,7 +35,6 @@ Kartu "Bagian satuan" dan panggung "Lima edisi" siap memakai gambar realistis
   zaitun, salmon. Total 51 gambar; bagian tanpa gambar tetap memakai ilustrasi.
 - Edisi: `presets[i].photo`, misalnya `assets/img/parts/edisi-kebun.jpg`, rasio 4:5.
 - Label pojok gambar diatur di `photoLabel`.
-- Vas (VASE 01 — Claretta) dan tray (TRAY 01 — Dayanara) belum ada di web.
 
 ## Isi halaman koleksi
 
