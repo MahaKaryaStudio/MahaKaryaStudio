@@ -48,6 +48,7 @@
         <span>MahaKarya<em>Studio</em></span>
       </a>
       <nav class="nav__links" aria-label="Navigasi utama">
+        <a href="#galeri">Galeri</a>
         <a href="#edisi">Edisi</a>
         <a href="#rakit">Rakit</a>
         <a href="#bagian">Bagian satuan</a>
@@ -60,6 +61,7 @@
       <details class="menu">
         <summary aria-label="Buka menu"><i></i><i></i><i></i></summary>
         <nav class="menu__links" aria-label="Menu">
+        <a href="#galeri">Galeri</a>
         <a href="#edisi">Edisi</a>
         <a href="#rakit">Rakit</a>
         <a href="#bagian">Bagian satuan</a>
@@ -128,6 +130,17 @@
           <div class="story__card"><span class="story__ico">✦</span><div><b>Lima edisi siap pesan, atau rakit dari nol.</b><p>Kap, badan, dan alas bisa diganti kapan saja. Ulirnya sama di semua bagian.</p></div></div>
           <ol class="story__dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li></ol>
         </div>
+      </div>
+    </section>
+
+    <!-- GALERI PRODUK (foto & video asli; data di assets/js/galeri.js) -->
+    <section id="galeri" class="galeri">
+      <div class="wrap">
+        <p class="eyebrow">Galeri</p>
+        <h2 class="section-title">Tiga lampu, dinyalakan di ruangan sungguhan.</h2>
+        <p class="section-sub">Tetes, Berlian, dan Pilin. Ketuk foto kecil untuk melihat dari studio, kamar, ruang tamu, atau videonya. Semua bagian tetap bisa diganti di konfigurator.</p>
+        <div class="galeri__grid" id="galeri-app" data-dynamic></div>
+        <p class="galeri__note" id="galeri-note" hidden></p>
       </div>
     </section>
 
@@ -392,6 +405,7 @@
   <script src="assets/js/motion.js"></script>
   <script src="assets/js/config.js"></script>
   <script src="assets/js/lamp-data.js"></script>
+  <script src="assets/js/galeri.js"></script>
   <script src="assets/js/lamp-art.js"></script>
   <script src="assets/js/editor.js"></script>
   <script src="assets/js/editor-lamp.js"></script>

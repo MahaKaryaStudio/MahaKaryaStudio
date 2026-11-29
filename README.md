@@ -19,6 +19,10 @@ Keputusan harga & produk (dari riset pasar di `reports/`, ringkasnya):
 - Konfigurator dibuka dengan preset "Paling populer"; di HP panel ubah bentuk dilipat. Waktu produksi tampil per varian: preset/berstok vs custom.
 - Perkiraan ongkir per zona dan perkiraan total tampil sebelum tombol WhatsApp; angkanya contoh, samakan dengan tarif kurir.
 
+## Galeri produk (`#galeri`)
+
+Tiga lampu jadi (Tetes, Berlian, Pilin) dengan foto studio, kamar, ruang tamu, dan video, di antara bagian "Kenapa rakitan" dan "Lima edisi". Data (nama, cerita, warna, bagian, harga, tinggi) dan catatan visualisasi ada di atas `assets/js/galeri.js`; media di `assets/img/produk/` (foto 1080×1350 + versi `-kecil`, video 540×960 tanpa suara + poster). Ganti file dengan nama yang sama untuk memperbarui foto. Sumber asli: folder Google Drive pemilik (PNG 2048 px, MP4 720×1280).
+
 ## Isi halaman koleksi
 
 | Bagian | Fungsi bisnis |
