@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kotak Lampu 25</title>
+<!--
+  Desain kotak kirim lampu rakitan 25 × 25 × 25 cm (FEFCO 0201 / RSC), satu desain umum.
+  Yang berubah hanya NAMA (edisi). Parameter URL:
+    ?nama=Senja          nama di panel depan, belakang, dan tutup
+    &mode=print|proof    print = artwork saja; proof = artwork + garis potong/lipat (bawaan: layar)
+  Satuan SVG = milimeter. Bleed 5 mm. Ukuran berkas 1045 × 510 mm.
+  Ekspor PDF: node tools/kemasan/ekspor.js
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400..600&display=swap" />
+<style>
+  @font-face { font-family: "Fraunces"; font-style: normal; font-weight: 300 600; src: url("../../assets/vendor/fonts/fraunces-latin-opsz-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Fraunces"; font-style: italic; font-weight: 300 500; src: url("../../assets/vendor/fonts/fraunces-latin-opsz-italic.woff2") format("woff2"); }
+  @font-face { font-family: "Inter"; font-style: normal; font-weight: 400 600; src: url("../../assets/vendor/fonts/inter-latin-wght-normal.woff2") format("woff2"); }
+  @font-face { font-family: "DM Mono"; font-style: normal; font-weight: 400; src: url("../../assets/vendor/fonts/dm-mono-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "DM Mono"; font-style: normal; font-weight: 500; src: url("../../assets/vendor/fonts/dm-mono-latin-500-normal.woff2") format("woff2"); }
+
+  :root {
+    --paper: #faf6ef; --paper-2: #f2ebdf; --ink: #1f1a16; --ink-2: #5b524a; --line: #d9cebc;
+    --dark: #15100c; --dark-2: #1e1712; --dark-fg: #f2e7d5; --dark-muted: #a89a85; --amber: #f2a33a;
+    --bg: var(--paper); --fg: var(--ink); --fg-2: var(--ink-2); --edge: var(--line); --panel: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #100c09; --fg: var(--dark-fg); --fg-2: var(--dark-muted); --edge: rgba(242,231,213,.14); --panel: var(--dark-2); }
+  }
+  :root[data-theme="dark"] { --bg: #100c09; --fg: var(--dark-fg); --fg-2: var(--dark-muted); --edge: rgba(242,231,213,.14); --panel: var(--dark-2); }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; margin: 0 0 6px; letter-spacing: -0.02em; }
+  h1 em { font-style: italic; color: #c8794a; }
+  .sub { color: var(--fg-2); margin: 0 0 20px; max-width: 70ch; }
+  .label { font-family: "DM Mono", monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-2); }
+  .bar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; padding: 16px; border: 1px solid var(--edge); border-radius: 12px; background: var(--panel); margin-bottom: 20px; }
+  .field { display: grid; gap: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--edge); background: transparent; color: var(--fg); cursor: pointer; min-height: 40px; }
+  .chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .chip:active { opacity: .8; }
+  input[type="text"] { font: inherit; padding: 8px 12px; min-height: 40px; border-radius: 8px; border: 1px solid var(--edge); background: transparent; color: var(--fg); width: 200px; font-size: 16px; }
+  .toggle { display: flex; gap: 8px; align-items: center; min-height: 40px; }
+  .btn { font: inherit; font-size: 14px; font-weight: 500; padding: 9px 16px; min-height: 40px; border-radius: 8px; border: 0; background: var(--fg); color: var(--bg); cursor: pointer; }
+  .btn--ghost { background: transparent; color: var(--fg); border: 1px solid var(--edge); }
+  .btn:active { opacity: .85; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  @media (min-width: 1024px) { .grid { grid-template-columns: 340px 1fr; } }
+  .card { border: 1px solid var(--edge); border-radius: 12px; background: var(--panel); padding: 16px; min-width: 0; }
+  .card svg { display: block; width: 100%; height: auto; }
+  .flat { overflow-x: auto; }
+  .notes { margin: 20px 0 0; padding: 0 0 0 18px; color: var(--fg-2); font-size: 14px; }
+  .notes li { margin: 4px 0; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--fg-2); margin-top: 10px; }
+  .legend i { display: inline-block; width: 22px; height: 0; border-top: 2px solid #e4002b; vertical-align: middle; margin-right: 6px; }
+  .legend i.d { border-top: 2px dashed #0077c8; }
+  .legend i.s { border-top: 1px dotted #18a058; }
+
+  /* Mode cetak: hanya SVG, ukuran asli */
+  body.is-print { background: #fff; }
+  body.is-print .ui { display: none; }
+  body.is-print #flat-host svg { width: 1045mm; height: 510mm; }
+  @page { size: 1045mm 510mm; margin: 0; }
+</style>
+</head>
+<body>
+<div class="wrap ui">
+  <p class="label">MahaKarya Studio · kemasan</p>
+  <h1>Kotak lampu <em>25 × 25 × 25 cm</em></h1>
+  <p class="sub">Satu desain umum untuk semua edisi. Yang berganti hanya nama di panel depan, panel belakang, dan tutup atas. Sisa isinya sama: cara rakit, isi kotak (dicentang saat packing), keamanan, dan kontak.</p>
+
+  <div class="bar">
+    <div class="field">
+      <span class="label">Nama edisi</span>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="field">
+      <label class="label" for="nama">Nama lain</label>
+      <input type="text" id="nama" maxlength="18" autocomplete="off" />
+    </div>
+    <label class="toggle"><input type="checkbox" id="dl" checked /> Tampilkan garis potong &amp; lipat</label>
+    <button class="btn" id="dl-svg" type="button">Unduh SVG</button>
+    <button class="btn btn--ghost" id="dl-svg-proof" type="button">Unduh SVG + garis</button>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <p class="label" style="margin:0 0 8px">Pratinjau terlipat</p>
+      <div id="iso-host"></div>
+    </div>
+    <div class="card flat">
+      <p class="label" style="margin:0 0 8px">Bentangan (dieline) · 1045 × 510 mm termasuk bleed 5 mm</p>
+      <div id="flat-host-preview"></div>
+      <div class="legend"><span><i></i>Potong</span><span><i class="d"></i>Lipat</span><span><i class="s"></i>Batas aman 6 mm</span></div>
+    </div>
+  </div>
+
+  <ul class="notes">
+    <li>Struktur RSC (FEFCO 0201): empat panel 250 mm + lidah lem 35 mm, flap atas/bawah 125 mm. Ukuran 250 mm = ukuran dalam; percetakan menambah toleransi tebal karton (single wall B-flute ±3 mm) di garis lipat.</li>
+    <li>Panel depan dan belakang gelap (seperti seksi gelap web), samping terang. Warna gelap dilebihkan 1 mm melewati garis lipat supaya tidak ada celah putih.</li>
+    <li>Isi kotak dicentang dengan spidol saat packing (Trio / Kuarto / Kuinto, kit, bohlam), jadi satu cetakan berlaku untuk semua paket.</li>
+    <li>Semua teks di dalam batas aman 6 mm dari garis potong dan lipat. Teks terkecil 2,8 mm (±8 pt).</li>
+  </ul>
+</div>
+
+<div id="flat-host"></div>
+
+<script>
+(function () {
+  "use strict";
+  // ---------- Data ----------
+  var NAMES = ["Senja", "Kebun", "Monokrom", "Blush", "Kayu manis", "Rakitanmu"];
+  var CONTACT = { ig: "@maha.karyastudioid", wa: "0851 1050 4229", web: "mahakaryastudio.github.io/MahaKaryaStudio" };
+  var C = { paper: "#faf6ef", paper2: "#f2ebdf", ink: "#1f1a16", ink2: "#5b524a", line: "#d9cebc", accent: "#9c5730",
+            dark: "#15100c", dark2: "#1e1712", fg: "#f2e7d5", fg2: "#d9cdb9", muted: "#a89a85", amber: "#f2a33a" };
+  var SERIF = "Fraunces, Georgia, serif", SANS = "Inter, Arial, sans-serif", MONO = "'DM Mono', 'Courier New', monospace";
+
+  // ---------- Geometri (mm) ----------
+  var B = 5, P = 250, F = 125, G = 35, SLOT = 2, SAFE = 6;
+  var W = B * 2 + G + P * 4, H = B * 2 + F * 2 + P;   // 1045 × 510
+  var X0 = B, px = [0, 1, 2, 3].map(function (i) { return X0 + G + P * i; });
+  var yTop = B, yBody = B + F, yBot = B + F + P, yEnd = B + F * 2 + P;
+
+  var params = new URLSearchParams(location.search);
+  var mode = params.get("mode");          // print | proof | null
+  var state = { name: params.get("nama") || "Senja", dieline: mode !== "print" };
+
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function txt(x, y, s, o) {
+    o = o || {};
+    var a = ['x="' + x + '"', 'y="' + y + '"', 'font-family="' + (o.ff || SANS) + '"', 'font-size="' + (o.fs || 4) + '"', 'fill="' + (o.fill || C.ink) + '"'];
+    if (o.fw) a.push('font-weight="' + o.fw + '"');
+    if (o.ls) a.push('letter-spacing="' + o.ls + '"');
+    if (o.anchor) a.push('text-anchor="' + o.anchor + '"');
+    if (o.italic) a.push('font-style="italic"');
+    if (o.cls) a.push('class="' + o.cls + '"');
+    if (o.opsz) a.push('style="font-variation-settings:\'opsz\' ' + o.opsz + '"');
+    return "<text " + a.join(" ") + ">" + s + "</text>";
+  }
+  function lines(x, y, arr, lh, o) { return arr.map(function (s, i) { return txt(x, y + i * lh, s, o); }).join(""); }
+
+  // Tanda logo "nyala": lima garis kap, satu badan bulat, satu alas (sama dengan logo web)
+  function mark(x, y, size, shade, body, base, sw) {
+    var k = size / 100; sw = sw || 6;
+    var ys = [16, 24, 32, 40, 48], half = [15, 19, 23, 27, 31], s = "";
+    s += '<g transform="translate(' + x + ',' + y + ') scale(' + k + ')" fill="none" stroke-linecap="round">';
+    s += '<g stroke="' + shade + '" stroke-width="' + sw + '">' + ys.map(function (yy, i) { return '<line x1="' + (50 - half[i]) + '" y1="' + yy + '" x2="' + (50 + half[i]) + '" y2="' + yy + '"/>'; }).join("") + "</g>";
+    s += '<circle cx="50" cy="66" r="9" fill="' + body + '" stroke="none"/>';
+    s += '<line x1="30" y1="88" x2="70" y2="88" stroke="' + base + '" stroke-width="' + sw + '"/></g>';
+    return s;
+  }
+  function wordmark(x, y, fs, fg, em) {
+    return '<text x="' + x + '" y="' + y + '" font-family="' + SERIF + '" font-size="' + fs + '" fill="' + fg + '" font-weight="500" letter-spacing="-0.01em">MahaKarya<tspan font-style="italic" font-weight="400" fill="' + em + '">Studio</tspan></text>';
+  }
+  function logo(x, y, h, fg, em, shade, base) {
+    return mark(x, y, h, shade, fg, base) + wordmark(x + h * 1.02, y + h * 0.66, h * 0.44, fg, em);
+  }
+
+  // ---------- Ikon penanganan (14 mm) ----------
+  function icoUp(x, y, c) { return '<g transform="translate(' + x + ',' + y + ')" fill="none" stroke="' + c + '" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12V3M2 5.5l2.5-2.5 2.5 2.5M9.5 12V3M7 5.5l2.5-2.5 2.5 2.5M1.5 13.2h11"/></g>'; }
+  function icoGlass(x, y, c) { return '<g transform="translate(' + x + ',' + y + ')" fill="none" stroke="' + c + '" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 1.5h7l-.6 4.8a2.9 2.9 0 0 1-5.8 0z"/><path d="M7 9.2v3.3M4.5 12.8h5M6.6 1.6l.9 2.1-1.2 1.3.9 1.6"/></g>'; }
+  function icoDry(x, y, c) { return '<g transform="translate(' + x + ',' + y + ')" fill="none" stroke="' + c + '" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 7a5.5 5.5 0 0 1 11 0z"/><path d="M7 7v4.6a1.3 1.3 0 0 1-2.6 0M7 1.5V.8"/><path d="M3 .9l-.6 1.4M11.6.9l-.6 1.4"/></g>'; }
+  function box(x, y, s, c) { return '<rect x="' + x + '" y="' + y + '" width="' + s + '" height="' + s + '" rx="0.6" fill="none" stroke="' + c + '" stroke-width="0.45"/>'; }
+
+  // ---------- Panel ----------
+  function nameFit(name, maxW, maxFs) {
+    // perkiraan lebar Fraunces 350 ≈ 0,5 em per huruf; disetel ulang setelah huruf dimuat (fitNames)
+    var est = Math.max(1, name.length * 0.5);
+    return Math.min(maxFs, maxW / est);
+  }
+
+  function front(x, y, name) { // panel 1, gelap
+    var s = "";
+    s += '<circle cx="' + (x + 172) + '" cy="' + (y + 92) + '" r="105" fill="url(#glow)"/>';
+    s += mark(x + 122, y + 30, 100, C.amber, C.fg, C.muted, 5);
+    s += logo(x + 16, y + 16, 12, C.fg, C.amber, C.amber, C.muted);
+    s += txt(x + 16, y + 168, "LAMPU MEJA RAKITAN", { ff: MONO, fs: 3.4, fill: C.amber, ls: 0.9, fw: 500 });
+    s += '<text class="nm" data-maxw="210" data-maxfs="40" x="' + (x + 14) + '" y="' + (y + 205) + '" font-family="' + SERIF + '" font-size="' + nameFit(name, 210, 40) + '" font-weight="350" fill="' + C.fg + '" letter-spacing="-0.02em" style="font-variation-settings:\'opsz\' 144">' + esc(name) + "</text>";
+    s += '<line x1="' + (x + 16) + '" y1="' + (y + 218) + '" x2="' + (x + 234) + '" y2="' + (y + 218) + '" stroke="rgba(242,231,213,.22)" stroke-width="0.35"/>';
+    s += txt(x + 16, y + 230, "Kap, badan, dan alas. Disambung ulir M20, tanpa lem.", { fs: 3.6, fill: C.fg2 });
+    s += txt(x + 234, y + 230, "ULIR M20", { ff: MONO, fs: 3, fill: C.muted, anchor: "end", ls: 0.6 });
+    return s;
+  }
+
+  function back(x, y, name) { // panel 3, gelap
+    var s = "";
+    s += '<circle cx="' + (x + 210) + '" cy="' + (y + 40) + '" r="70" fill="url(#glow)" opacity=".7"/>';
+    s += mark(x + 196, y + 16, 34, C.amber, C.fg, C.muted, 5);
+    s += txt(x + 16, y + 24, "MAHAKARYA STUDIO · JAKARTA", { ff: MONO, fs: 3, fill: C.muted, ls: 0.7 });
+    s += txt(x + 15, y + 98, "Dicetak satu", { ff: SERIF, fs: 21, fill: C.fg, fw: 350, ls: "-0.02em", opsz: 144 });
+    s += txt(x + 15, y + 121, "per satu.", { ff: SERIF, fs: 21, fill: C.fg, fw: 350, ls: "-0.02em", opsz: 144 });
+    s += txt(x + 15, y + 144, "Di Jakarta.", { ff: SERIF, fs: 21, fill: C.amber, fw: 350, italic: true, ls: "-0.02em", opsz: 144 });
+    s += lines(x + 16, y + 162, ["Setiap bagian dicetak dari PLA matte dan dirakit di studio", "kami, lalu dikemas per bagian. Satu ulir untuk semua bagian:", "kap, badan, atau alas bisa diganti kapan saja."], 5.4, { fs: 3.6, fill: C.fg2 });
+    s += '<line x1="' + (x + 16) + '" y1="' + (y + 205) + '" x2="' + (x + 234) + '" y2="' + (y + 205) + '" stroke="rgba(242,231,213,.22)" stroke-width="0.35"/>';
+    s += txt(x + 16, y + 216, "EDISI", { ff: MONO, fs: 3, fill: C.amber, ls: 0.8, fw: 500 });
+    s += '<text class="nm" data-maxw="150" data-maxfs="13" x="' + (x + 16) + '" y="' + (y + 232) + '" font-family="' + SERIF + '" font-size="' + nameFit(name, 150, 13) + '" font-weight="400" font-style="italic" fill="' + C.fg + '">' + esc(name) + "</text>";
+    s += txt(x + 234, y + 232, "MK · 25", { ff: MONO, fs: 3, fill: C.muted, anchor: "end", ls: 0.6 });
+    return s;
+  }
+
+  function sideA(x, y) { // panel 2, terang: cara rakit + isi kotak
+    var s = "";
+    s += txt(x + 16, y + 22, "CARA RAKIT", { ff: MONO, fs: 3, fill: C.accent, ls: 0.8, fw: 500 });
+    s += txt(x + 15, y + 40, "Lampu yang kamu", { ff: SERIF, fs: 12.5, fill: C.ink, fw: 400, ls: "-0.02em", opsz: 72 });
+    s += '<text x="' + (x + 15) + '" y="' + (y + 54) + '" font-family="' + SERIF + '" font-size="12.5" fill="' + C.ink + '" font-weight="400" letter-spacing="-0.02em">susun <tspan font-style="italic" fill="' + C.accent + '">sendiri.</tspan></text>';
+    var steps = [
+      ["01", "Putar badan ke alas", ["Ulir M20 di semua bagian sama; urutan", "badan bebas, tidak perlu lem."]],
+      ["02", "Pasang kap di paling atas", ["Kabel dari kit kelistrikan lewat tengah", "badan dan keluar di belakang alas."]],
+      ["03", "Putar bohlam LED, maks 5 W", ["Fitting E27 di leher kap. Jangan pakai", "bohlam pijar atau halogen."]]
+    ];
+    steps.forEach(function (st, i) {
+      var yy = y + 72 + i * 27;
+      s += txt(x + 16, yy, st[0], { ff: MONO, fs: 3.4, fill: C.accent, fw: 500 });
+      s += txt(x + 30, yy, st[1], { fs: 4.1, fill: C.ink, fw: 600 });
+      s += lines(x + 30, yy + 5.6, st[2], 4.8, { fs: 3.4, fill: C.ink2 });
+    });
+    // isi kotak
+    var by = y + 158;
+    s += '<rect x="' + (x + 12) + '" y="' + by + '" width="226" height="80" rx="2" fill="' + C.paper + '" stroke="' + C.line + '" stroke-width="0.4"/>';
+    s += txt(x + 20, by + 11, "ISI KOTAK INI", { ff: MONO, fs: 3, fill: C.accent, ls: 0.8, fw: 500 });
+    s += txt(x + 230, by + 11, "dicentang saat dikemas", { fs: 2.9, fill: C.ink2, anchor: "end" });
+    var items = [["Trio", "kap + 1 badan + alas"], ["Kuarto", "kap + 2 badan + alas"], ["Kuinto", "kap + 3 badan + alas"], ["Kit kelistrikan", "kabel 1,5 m + saklar"], ["Bohlam LED", "E27, maks 5 W"], ["Bagian satuan", "lihat catatan"]];
+    items.forEach(function (it, i) {
+      var cx = x + 20 + (i % 2) * 110, cy = by + 21 + Math.floor(i / 2) * 15;
+      s += box(cx, cy, 5, C.ink);
+      s += txt(cx + 8, cy + 3.3, it[0], { fs: 3.7, fill: C.ink, fw: 500 });
+      s += txt(cx + 8, cy + 8, it[1], { fs: 2.9, fill: C.ink2 });
+    });
+    s += txt(x + 20, by + 72, "Catatan", { fs: 2.9, fill: C.ink2 });
+    s += '<line x1="' + (x + 36) + '" y1="' + (by + 72.5) + '" x2="' + (x + 230) + '" y2="' + (by + 72.5) + '" stroke="' + C.ink2 + '" stroke-width="0.3" stroke-dasharray="0.8 0.8"/>';
+    return s;
+  }
+
+  function sideB(x, y) { // panel 4, terang: keamanan + kontak + penanganan
+    var s = "";
+    s += txt(x + 16, y + 22, "SEBELUM MENYALAKAN", { ff: MONO, fs: 3, fill: C.accent, ls: 0.8, fw: 500 });
+    var rules = [
+      ["Maksimal LED 5 W.", ["PLA mulai melunak di sekitar 55 °C; batas", "5 W menjaga kap tetap dingin."]],
+      ["Jauhkan dari panas.", ["Hindari matahari langsung, dasbor mobil,", "dan dekat kompor."]],
+      ["Kit kelistrikan bertanda SNI/K3L.", ["Komponennya dari produsen terdaftar. Lampu", "rakitan ini bukan produk bersertifikat SNI."]],
+      ["Perawatan.", ["Lap dengan kain kering atau sedikit lembap.", "Hindari alkohol dan tiner."]]
+    ];
+    rules.forEach(function (r, i) {
+      var yy = y + 36 + i * 21;
+      s += '<circle cx="' + (x + 17.5) + '" cy="' + (yy - 1.3) + '" r="1.1" fill="' + C.accent + '"/>';
+      s += txt(x + 23, yy, r[0], { fs: 3.9, fill: C.ink, fw: 600 });
+      s += lines(x + 23, yy + 5.2, r[1], 4.6, { fs: 3.4, fill: C.ink2 });
+    });
+    // kode rakitan
+    var ky = y + 128;
+    s += txt(x + 16, ky, "KODE RAKITAN", { ff: MONO, fs: 3, fill: C.accent, ls: 0.8, fw: 500 });
+    s += txt(x + 16, ky + 11, "MK-", { ff: MONO, fs: 5, fill: C.ink, fw: 500 });
+    s += '<line x1="' + (x + 28) + '" y1="' + (ky + 11.5) + '" x2="' + (x + 120) + '" y2="' + (ky + 11.5) + '" stroke="' + C.ink + '" stroke-width="0.35"/>';
+    s += lines(x + 130, ky + 5, ["Bagian retak atau ingin ganti warna?", "Sebutkan kode ini saat chat."], 4.4, { fs: 3.1, fill: C.ink2 });
+    // kontak
+    var cy = y + 158;
+    s += '<line x1="' + (x + 16) + '" y1="' + cy + '" x2="' + (x + 234) + '" y2="' + cy + '" stroke="' + C.line + '" stroke-width="0.4"/>';
+    s += txt(x + 16, cy + 10, "WhatsApp", { fs: 3, fill: C.ink2 });
+    s += txt(x + 16, cy + 16.5, CONTACT.wa, { ff: MONO, fs: 4.2, fill: C.ink, fw: 500 });
+    s += txt(x + 92, cy + 10, "Instagram", { fs: 3, fill: C.ink2 });
+    s += txt(x + 92, cy + 16.5, CONTACT.ig, { ff: MONO, fs: 4.2, fill: C.ink, fw: 500 });
+    s += txt(x + 16, cy + 26, CONTACT.web, { ff: MONO, fs: 3.2, fill: C.ink2 });
+    // penanganan + catatan kurir
+    var hy = y + 196;
+    s += '<rect x="' + (x + 12) + '" y="' + hy + '" width="226" height="42" rx="2" fill="' + C.paper + '" stroke="' + C.line + '" stroke-width="0.4"/>';
+    s += icoUp(x + 18, hy + 6, C.ink) + icoGlass(x + 36, hy + 6, C.ink) + icoDry(x + 54, hy + 6, C.ink);
+    s += txt(x + 18, hy + 30, "Sisi ini ke atas · Mudah pecah · Jaga tetap kering", { fs: 3, fill: C.ink2 });
+    s += lines(x + 76, hy + 9, ["Saat tiba, cek kardus sebelum tanda tangan;", "kalau penyok, foto dulu sebelum dibuka."], 4.4, { fs: 3.2, fill: C.ink });
+    return s;
+  }
+
+  function topFront(x, y, name) { // flap atas panel 1 (luar, terlihat dari depan)
+    var s = "";
+    s += mark(x + 103, y + 14, 44, C.amber, C.fg, C.muted, 5);
+    s += '<text class="nm" data-maxw="200" data-maxfs="14" x="' + (x + 125) + '" y="' + (y + 82) + '" text-anchor="middle" font-family="' + SERIF + '" font-size="' + nameFit(name, 200, 14) + '" font-weight="400" font-style="italic" fill="' + C.fg + '">' + esc(name) + "</text>";
+    s += txt(x + 125, y + 94, "MAHAKARYA STUDIO", { ff: MONO, fs: 3, fill: C.muted, anchor: "middle", ls: 0.9 });
+    return s;
+  }
+  function topBack(x, y) { // flap atas panel 3 (luar)
+    var s = "";
+    s += txt(x + 125, y + 48, "Buka perlahan dari sini.", { ff: SERIF, fs: 8, fill: C.fg, anchor: "middle", fw: 400, italic: true });
+    s += txt(x + 125, y + 60, "Bagian dikemas terpisah; jangan memakai cutter terlalu dalam.", { fs: 3.3, fill: C.fg2, anchor: "middle" });
+    s += '<path d="M' + (x + 119) + ' ' + (y + 74) + ' l6 6 6 -6" fill="none" stroke="' + C.amber + '" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>';
+    return s;
+  }
+  function minorFlap(x, y, label, flip) { // flap samping (terlipat ke dalam, tertutup)
+    var t = flip ? ' transform="rotate(180 ' + (x + 125) + ' ' + (y + 62.5) + ')"' : "";
+    return "<g" + t + ">" + txt(x + 125, y + 64, label, { ff: MONO, fs: 3, fill: C.ink2, anchor: "middle", ls: 0.8 }) + "</g>";
+  }
+  function bottomDark(x, y, label) {
+    var t = ' transform="rotate(180 ' + (x + 125) + ' ' + (y + 62.5) + ')"';
+    return "<g" + t + ">" + mark(x + 117, y + 46, 16, C.amber, C.fg, C.muted, 6) + txt(x + 125, y + 74, label, { ff: MONO, fs: 3, fill: C.muted, anchor: "middle", ls: 0.8 }) + "</g>";
+  }
+
+  // ---------- Dieline ----------
+  function outline() {
+    var d = "M" + px[0] + " " + yBody;
+    for (var i = 0; i < 4; i++) {
+      var xa = px[i] + (i === 0 ? 0 : SLOT), xb = px[i] + P - (i === 3 ? 0 : SLOT);
+      d += " L" + xa + " " + yBody + " L" + xa + " " + yTop + " L" + xb + " " + yTop + " L" + xb + " " + yBody;
+    }
+    d += " L" + (px[3] + P) + " " + yBot;
+    for (var j = 3; j >= 0; j--) {
+      var xa2 = px[j] + (j === 0 ? 0 : SLOT), xb2 = px[j] + P - (j === 3 ? 0 : SLOT);
+      d += " L" + xb2 + " " + yBot + " L" + xb2 + " " + yEnd + " L" + xa2 + " " + yEnd + " L" + xa2 + " " + yBot;
+    }
+    d += " L" + px[0] + " " + yBot + " L" + X0 + " " + (yBot - 8) + " L" + X0 + " " + (yBody + 8) + " Z";
+    return d;
+  }
+  function dieline() {
+    var s = '<g id="dieline" fill="none">';
+    s += '<path d="' + outline() + '" stroke="#e4002b" stroke-width="0.5"/>';
+    var cr = 'stroke="#0077c8" stroke-width="0.5" stroke-dasharray="3 2"';
+    for (var i = 0; i < 4; i++) {
+      var xa = px[i] + (i === 0 ? 0 : SLOT), xb = px[i] + P - (i === 3 ? 0 : SLOT);
+      s += '<line x1="' + xa + '" y1="' + yBody + '" x2="' + xb + '" y2="' + yBody + '" ' + cr + "/>";
+      s += '<line x1="' + xa + '" y1="' + yBot + '" x2="' + xb + '" y2="' + yBot + '" ' + cr + "/>";
+      s += '<line x1="' + px[i] + '" y1="' + yBody + '" x2="' + px[i] + '" y2="' + yBot + '" ' + cr + "/>";
+    }
+    // batas aman
+    var sf = 'stroke="#18a058" stroke-width="0.3" stroke-dasharray="0.6 1.2"';
+    px.forEach(function (x) {
+      s += '<rect x="' + (x + SAFE) + '" y="' + (yBody + SAFE) + '" width="' + (P - SAFE * 2) + '" height="' + (P - SAFE * 2) + '" ' + sf + "/>";
+      s += '<rect x="' + (x + SAFE) + '" y="' + (yTop + SAFE) + '" width="' + (P - SAFE * 2) + '" height="' + (F - SAFE * 2) + '" ' + sf + "/>";
+      s += '<rect x="' + (x + SAFE) + '" y="' + (yBot + SAFE) + '" width="' + (P - SAFE * 2) + '" height="' + (F - SAFE * 2) + '" ' + sf + "/>";
+    });
+    // label panel (di luar area potong, di bleed tidak muat → di dalam lidah lem)
+    var lab = ["DEPAN", "SAMPING KANAN", "BELAKANG", "SAMPING KIRI"];
+    lab.forEach(function (l, i) { s += txt(px[i] + 125, yBody + 3.6, l, { ff: MONO, fs: 2.6, fill: "#e4002b", anchor: "middle", ls: 0.5 }); });
+    s += txt(X0 + 17.5, yBody + 125, "LEM", { ff: MONO, fs: 2.8, fill: "#e4002b", anchor: "middle" });
+    s += "</g>";
+    return s;
+  }
+
+  // ---------- Rakit SVG ----------
+  function art(name) {
+    var s = "";
+    s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="' + C.paper2 + '"/>';
+    // kolom gelap panel 1 dan 3 (flap + badan + flap), dilebihkan 1 mm melewati lipatan
+    [0, 2].forEach(function (i) {
+      s += '<rect x="' + (px[i] - 1) + '" y="0" width="' + (P + 2) + '" height="' + H + '" fill="' + C.dark + '"/>';
+    });
+    s += '<rect x="0" y="' + yBody + '" width="' + (px[0] - 1) + '" height="' + P + '" fill="' + C.paper2 + '"/>';
+    s += front(px[0], yBody, name);
+    s += sideA(px[1], yBody);
+    s += back(px[2], yBody, name);
+    s += sideB(px[3], yBody);
+    s += topFront(px[0], yTop, name);
+    s += minorFlap(px[1], yTop, "MAHAKARYA STUDIO · LAMPU RAKITAN");
+    s += topBack(px[2], yTop);
+    s += minorFlap(px[3], yTop, "MAHAKARYA STUDIO · LAMPU RAKITAN");
+    s += bottomDark(px[0], yBot, "BAWAH");
+    s += minorFlap(px[1], yBot, "BAWAH", true);
+    s += bottomDark(px[2], yBot, "BAWAH");
+    s += minorFlap(px[3], yBot, "BAWAH", true);
+    return s;
+  }
+
+  function defs() {
+    return '<defs><radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="rgba(255,190,110,0.42)"/><stop offset=".45" stop-color="rgba(255,170,80,0.12)"/><stop offset="1" stop-color="rgba(255,170,80,0)"/></radialGradient></defs>';
+  }
+
+  function flatSVG(name, withDie, id) {
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + " " + H + '" width="' + W + 'mm" height="' + H + 'mm"' + (id ? ' id="' + id + '"' : "") + ">" +
+      "<title>Kotak 25x25x25 cm - " + esc(name) + "</title>" + defs() +
+      '<g id="artwork">' + art(name) + "</g>" + (withDie ? dieline() : "") + "</svg>";
+  }
+
+  function isoSVG(name) {
+    var k = 0.8660254;
+    function face(m, vx, vy, vw, vh, shade) {
+      return '<g transform="matrix(' + m.join(",") + ')"><svg x="0" y="0" width="' + vw + '" height="' + vh + '" viewBox="' + vx + " " + vy + " " + vw + " " + vh + '" overflow="hidden"><use href="#iso-art"/></svg>' +
+        (shade ? '<rect width="' + vw + '" height="' + vh + '" fill="' + shade + '"/>' : "") + "</g>";
+    }
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 493 600" role="img" aria-label="Pratinjau kotak terlipat, edisi ' + esc(name) + '">' + defs();
+    s += '<defs><g id="iso-art">' + art(name) + "</g></defs>";
+    s += '<ellipse cx="216" cy="515" rx="230" ry="26" fill="rgba(0,0,0,.18)"/>';
+    s += face([k, 0.5, 0, 1, 0, 125], px[0], yBody, P, P, null);
+    s += face([k, -0.5, 0, 1, 216.5, 250], px[1], yBody, P, P, "rgba(0,0,0,.10)");
+    s += face([k, 0.5, -k, 0.5, 108.25, 62.5], px[0], yTop, P, F, "rgba(255,255,255,.04)");
+    s += face([-k, -0.5, k, -0.5, 324.75, 187.5], px[2], yTop, P, F, "rgba(255,255,255,.04)");
+    s += '<path d="M0 125 L216.5 250 L433 125 M216.5 250 L216.5 500" stroke="rgba(0,0,0,.25)" stroke-width="0.6" fill="none"/>';
+    s += "</svg>";
+    return s;
+  }
+
+  // Sesuaikan ukuran nama agar muat setelah huruf dimuat
+  function fitNames(root) {
+    var sizes = [];
+    root.querySelectorAll("text.nm").forEach(function (t) {
+      var maxW = +t.getAttribute("data-maxw"), maxFs = +t.getAttribute("data-maxfs");
+      t.setAttribute("font-size", maxFs);
+      var w = t.getBBox().width;
+      if (w > maxW) t.setAttribute("font-size", (maxFs * maxW / w).toFixed(2));
+      sizes.push(t.getAttribute("font-size"));
+    });
+    return sizes;
+  }
+
+  function render() {
+    var flatHost = document.getElementById("flat-host");
+    if (mode) {
+      document.body.classList.add("is-print");
+      flatHost.innerHTML = flatSVG(state.name, mode === "proof", "flat");
+      fitNames(flatHost);
+      return;
+    }
+    document.getElementById("flat-host-preview").innerHTML = flatSVG(state.name, state.dieline, "flat");
+    document.getElementById("iso-host").innerHTML = isoSVG(state.name);
+    var sizes = fitNames(document.getElementById("flat-host-preview"));
+    document.querySelectorAll("#iso-host text.nm").forEach(function (t, i) { if (sizes[i]) t.setAttribute("font-size", sizes[i]); });
+    document.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", String(c.textContent === state.name)); });
+    var inp = document.getElementById("nama");
+    if (document.activeElement !== inp) inp.value = NAMES.indexOf(state.name) === -1 ? state.name : "";
+  }
+
+  function download(withDie) {
+    var host = document.createElement("div");
+    host.style.cssText = "position:absolute;left:-99999px;top:0;width:1045px";
+    host.innerHTML = flatSVG(state.name, withDie);
+    document.body.appendChild(host);
+    fitNames(host);
+    var svg = '<?xml version="1.0" encoding="UTF-8"?>\n' + host.innerHTML;
+    host.remove();
+    var slug = state.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "kotak";
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+    a.download = "kotak-25-" + slug + (withDie ? "-dieline" : "") + ".svg";
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  // ---------- UI ----------
+  if (!mode) {
+    var chips = document.getElementById("chips");
+    NAMES.forEach(function (n) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = n;
+      b.addEventListener("click", function () { state.name = n; render(); });
+      chips.appendChild(b);
+    });
+    document.getElementById("nama").addEventListener("input", function (e) {
+      var v = e.target.value.trim(); state.name = v || "Senja"; render();
+    });
+    document.getElementById("dl").addEventListener("change", function (e) { state.dieline = e.target.checked; render(); });
+    document.getElementById("dl-svg").addEventListener("click", function () { download(false); });
+    document.getElementById("dl-svg-proof").addEventListener("click", function () { download(true); });
+  }
+  render();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { render(); document.documentElement.setAttribute("data-ready", "1"); });
+  else document.documentElement.setAttribute("data-ready", "1");
+})();
+</script>
+</body>
+</html>
