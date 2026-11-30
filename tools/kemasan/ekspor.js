@@ -10,7 +10,7 @@ const path = require("path");
 const fs = require("fs");
 const { chromium } = require("playwright");
 
-const names = process.argv.slice(2).length ? process.argv.slice(2) : ["Senja", "Kebun", "Monokrom", "Blush", "Kayu manis", "Rakitanmu"];
+const names = process.argv.slice(2).length ? process.argv.slice(2) : ["Nindaswari", "Novi", "Kirana", "Alatas", "Marsya", "Dhiyanra", "Claretta", "Dayanara", "Rakitanmu"];
 const out = path.join(__dirname, "..", "..", "ops", "kemasan");
 const page = "file://" + path.join(__dirname, "kotak-25.html");
 const slug = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

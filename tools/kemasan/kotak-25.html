@@ -7,7 +7,7 @@
 <!--
   Desain kotak kirim lampu rakitan 25 × 25 × 25 cm (FEFCO 0201 / RSC), satu desain umum.
   Yang berubah hanya NAMA (edisi). Parameter URL:
-    ?nama=Senja          nama di panel depan, belakang, dan tutup
+    ?nama=Novi           nama di panel depan, belakang, dan tutup
     &mode=print|proof    print = artwork saja; proof = artwork + garis potong/lipat (bawaan: layar)
   Satuan SVG = milimeter. Bleed 5 mm. Ukuran berkas 1045 × 510 mm.
   Ekspor PDF: node tools/kemasan/ekspor.js
@@ -104,7 +104,7 @@
   <ul class="notes">
     <li>Struktur RSC (FEFCO 0201): empat panel 250 mm + lidah lem 35 mm, flap atas/bawah 125 mm. Ukuran 250 mm = ukuran dalam; percetakan menambah toleransi tebal karton (single wall B-flute ±3 mm) di garis lipat.</li>
     <li>Panel depan dan belakang gelap (seperti seksi gelap web), samping terang. Warna gelap dilebihkan 1 mm melewati garis lipat supaya tidak ada celah putih.</li>
-    <li>Isi kotak dicentang dengan spidol saat packing (Trio / Kuarto / Kuinto, kit, bohlam), jadi satu cetakan berlaku untuk semua paket.</li>
+    <li>Isi kotak dicentang dengan spidol saat packing (Zafira / Arin / Sekar, kit, bohlam), jadi satu cetakan berlaku untuk semua paket.</li>
     <li>Semua teks di dalam batas aman 6 mm dari garis potong dan lipat. Teks terkecil 2,8 mm (±8 pt).</li>
   </ul>
 </div>
@@ -115,7 +115,7 @@
 (function () {
   "use strict";
   // ---------- Data ----------
-  var NAMES = ["Senja", "Kebun", "Monokrom", "Blush", "Kayu manis", "Rakitanmu"];
+  var NAMES = ["Nindaswari", "Novi", "Kirana", "Alatas", "Marsya", "Dhiyanra", "Claretta", "Dayanara", "Rakitanmu"];
   var CONTACT = { ig: "@maha.karyastudioid", wa: "0851 1050 4229", web: "mahakaryastudio.github.io/MahaKaryaStudio" };
   var C = { paper: "#faf6ef", paper2: "#f2ebdf", ink: "#1f1a16", ink2: "#5b524a", line: "#d9cebc", accent: "#9c5730",
             dark: "#15100c", dark2: "#1e1712", fg: "#f2e7d5", fg2: "#d9cdb9", muted: "#a89a85", amber: "#f2a33a" };
@@ -129,7 +129,7 @@
 
   var params = new URLSearchParams(location.search);
   var mode = params.get("mode");          // print | proof | null
-  var state = { name: params.get("nama") || "Senja", dieline: mode !== "print" };
+  var state = { name: params.get("nama") || "Nindaswari", dieline: mode !== "print" };
 
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function txt(x, y, s, o) {
@@ -225,7 +225,7 @@
     s += '<rect x="' + (x + 12) + '" y="' + by + '" width="226" height="80" rx="2" fill="' + C.paper + '" stroke="' + C.line + '" stroke-width="0.4"/>';
     s += txt(x + 20, by + 11, "ISI KOTAK INI", { ff: MONO, fs: 3, fill: C.accent, ls: 0.8, fw: 500 });
     s += txt(x + 230, by + 11, "dicentang saat dikemas", { fs: 2.9, fill: C.ink2, anchor: "end" });
-    var items = [["Trio", "kap + 1 badan + alas"], ["Kuarto", "kap + 2 badan + alas"], ["Kuinto", "kap + 3 badan + alas"], ["Kit kelistrikan", "kabel 1,5 m + saklar"], ["Bohlam LED", "E27, maks 5 W"], ["Bagian satuan", "lihat catatan"]];
+    var items = [["Zafira", "kap + 1 badan + alas"], ["Arin", "kap + 2 badan + alas"], ["Sekar", "kap + 3 badan + alas"], ["Kit kelistrikan", "kabel 1,5 m + saklar"], ["Bohlam LED", "E27, maks 5 W"], ["Bagian satuan", "lihat catatan"]];
     items.forEach(function (it, i) {
       var cx = x + 20 + (i % 2) * 110, cy = by + 21 + Math.floor(i / 2) * 15;
       s += box(cx, cy, 5, C.ink);
@@ -460,7 +460,7 @@
       chips.appendChild(b);
     });
     document.getElementById("nama").addEventListener("input", function (e) {
-      var v = e.target.value.trim(); state.name = v || "Senja"; render();
+      var v = e.target.value.trim(); state.name = v || "Nindaswari"; render();
     });
     document.getElementById("dl").addEventListener("change", function (e) { state.dieline = e.target.checked; render(); });
     document.getElementById("dl-svg").addEventListener("click", function () { download(false); });
