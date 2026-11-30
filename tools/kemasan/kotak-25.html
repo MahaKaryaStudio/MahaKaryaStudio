@@ -429,10 +429,25 @@
     var svg = '<?xml version="1.0" encoding="UTF-8"?>\n' + host.innerHTML;
     host.remove();
     var slug = state.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "kotak";
+    var filename = "kotak-25-" + slug + (withDie ? "-dieline" : "") + ".svg";
+    if (window.claude && window.claude.use) {
+      // Di claude.ai: unduhan lewat capability downloads (tautan blob tidak diizinkan)
+      if (dlApi) dlApi.save({ filename: filename, data: svg }).catch(function () {});
+      return;
+    }
     var a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
-    a.download = "kotak-25-" + slug + (withDie ? "-dieline" : "") + ".svg";
+    a.download = filename;
     document.body.appendChild(a); a.click(); a.remove();
+  }
+  var dlApi = null;
+  if (window.claude && window.claude.use && !mode) {
+    document.getElementById("dl-svg").hidden = true;
+    document.getElementById("dl-svg-proof").hidden = true;
+    window.claude.use("downloads").then(function (api) {
+      dlApi = api;
+      if (api) { document.getElementById("dl-svg").hidden = false; document.getElementById("dl-svg-proof").hidden = false; }
+    }).catch(function () {});
   }
 
   // ---------- UI ----------
