@@ -6,8 +6,8 @@
 <title>Kotak LAMP Revisi</title>
 <!--
   Revisi desain kotak "LAMP 01. -Dhiyanra-" (Canva) ke kotak kirim 25 × 25 × 25 cm, RSC / FEFCO 0201.
-  Satu desain umum: yang berubah hanya NAMA + NOMOR lampu. Warna aksen (ungu/mawar) dan latar (putih/kraft) bisa dipilih.
-  URL: ?nama=Dhiyanra&no=01&aksen=ungu|mawar&latar=putih|kraft&mode=print|proof
+  Satu desain umum: yang berubah hanya NAMA + NOMOR lampu. Warna tetap satu untuk semua: ungu #43389a + hitam (2 tinta). Latar putih/kraft hanya untuk pratinjau bahan.
+  URL: ?nama=Dhiyanra&no=01&latar=putih|kraft&mode=print|proof
   Satuan SVG = mm. Bleed 5 mm. Ukuran berkas 1045 × 510 mm. Huruf: Fraunces, Inter, DM Mono (assets/vendor/fonts).
   Ekspor PDF: node tools/kemasan/ekspor-lamp.js
 -->
@@ -76,7 +76,6 @@
     <div class="field"><span class="label">Lampu</span><div class="chips" id="chips"></div></div>
     <div class="field"><label class="label" for="nama">Nama lain</label><input type="text" id="nama" maxlength="16" autocomplete="off" /></div>
     <div class="field"><label class="label" for="no">Nomor</label><input type="text" id="no" maxlength="3" autocomplete="off" inputmode="numeric" /></div>
-    <div class="field"><span class="label">Aksen</span><div class="chips" id="acc"></div></div>
     <div class="field"><span class="label">Bahan karton</span><div class="chips" id="bg"></div></div>
     <label class="toggle"><input type="checkbox" id="dl" checked /> Garis potong &amp; lipat</label>
     <button class="btn" id="dl-svg" type="button">Unduh SVG</button>
@@ -93,7 +92,7 @@
     <div class="card">
       <h2>Evaluasi desain awal</h2>
       <ol>
-        <li><b>Nama pink muda nyaris tidak terbaca.</b> Di atas putih kontrasnya sekitar 1,6 : 1, di atas kraft lebih rendah lagi (terlihat di mockup). Minimal 3 : 1 untuk judul besar. Revisi: nama memakai aksen tua; pink muda hanya jadi warna isian (pita kap, tutup).</li>
+        <li><b>Nama pink muda nyaris tidak terbaca.</b> Di atas putih kontrasnya sekitar 1,6 : 1, di atas kraft lebih rendah lagi (terlihat di mockup). Minimal 3 : 1 untuk judul besar. Revisi: satu warna untuk semua kotak, ungu tua (kontras ±10 : 1 di atas putih); pink tidak dipakai.</li>
         <li><b>Proporsi mockup salah.</b> Mockup memakai kotak tegak, padahal kotak kirim lampu 25 × 25 × 25 cm. Tata letak poster 3 : 4 tidak bisa dipindah begitu saja ke sisi persegi; revisi menyusun ulang untuk panel 25 × 25.</li>
         <li><b>Paragraf deskripsi terlalu panjang dan rata kiri-kanan.</b> Di sisi 25 cm hurufnya jadi ±3 mm dengan celah antarkata yang lebar. Isinya juga abstrak ("manifestasi filosofi", "instrumen pencahayaan") dan klaim "tanggung jawab lingkungan" tanpa bukti bisa dibaca sebagai greenwashing. Revisi: 3 kalimat, rata kiri, klaimnya dijelaskan (PLA berbahan tanaman, bagian bisa diganti).</li>
         <li><b>Tagline</b> "Defined Space With Sustainable art": kapitalisasi tidak konsisten dan "Defined" terbaca sebagai bentuk lampau. Revisi: "Define your space with sustainable art." Teks melengkung yang memotong garis lampu diberi halo putih supaya keduanya tetap terbaca.</li>
@@ -108,7 +107,8 @@
         <li><b>Depan dan belakang:</b> poster LAMP + nama (keduanya sama, jadi kotak selalu terlihat bermerek dari sisi mana pun di rak).</li>
         <li><b>Samping kanan:</b> lingkaran deskripsi, teks dipendekkan.</li>
         <li><b>Samping kiri:</b> info wajib: keamanan, isi kotak (dicentang saat packing: Zafira / Arin / Sekar, kit, bohlam), kode rakitan, kontak, tanda penanganan.</li>
-        <li><b>Tutup atas:</b> aksen penuh dengan nama, seperti mockup.</li>
+        <li><b>Tutup atas:</b> ungu penuh dengan nama putih, seperti mockup.</li>
+        <li><b>Warna:</b> satu untuk semua lampu, ungu #43389a + hitam. Dua tinta saja, jadi lebih murah dan stok kotak bisa dipakai untuk lampu mana pun selain nama.</li>
         <li><b>Huruf:</b> Fraunces (LAMP 01.), Inter tebal membulat (nama), DM Mono (tagline, blok logo). Semua tersimpan di repo, jadi PDF tercetak sama dengan pratinjau dan tidak bergantung pada Canva.</li>
         <li><b>Penomoran:</b> 01 Dhiyanra, 02 Claretta, 03 Dayanara (galeri), 04–08 lima edisi, Rakitanmu tanpa nomor ("CUSTOM."). Ubah di kolom Nomor bila urutannya lain.</li>
       </ul>
@@ -123,8 +123,7 @@
   "use strict";
   var LAMPS = [["Dhiyanra", "01"], ["Claretta", "02"], ["Dayanara", "03"], ["Nindaswari", "04"], ["Novi", "05"], ["Kirana", "06"], ["Alatas", "07"], ["Marsya", "08"], ["Rakitanmu", ""]];
   var ACCENTS = {
-    ungu: { name: "Ungu", acc: "#43389a", tint: "#d9d4f1", dark: "#2e2570" },
-    mawar: { name: "Mawar", acc: "#a23e6a", tint: "#ecc9d8", dark: "#7a2c4f" }
+    ungu: { name: "Ungu", acc: "#43389a", tint: "#ffffff", dark: "#2e2570" }
   };
   var BGS = { putih: { name: "Putih (disarankan)", bg: "#ffffff" }, kraft: { name: "Kraft", bg: "#c9a97c" } };
   var CONTACT = { ig: "@maha.karyastudioid", wa: "0851 1050 4229", web: "mahakaryastudio.github.io/MahaKaryaStudio" };
@@ -142,7 +141,7 @@
   var state = {
     name: q.get("nama") || "Dhiyanra",
     no: q.has("no") ? q.get("no") : "01",
-    acc: ACCENTS[q.get("aksen")] ? q.get("aksen") : "ungu",
+    acc: "ungu",
     bg: BGS[q.get("latar")] ? q.get("latar") : "putih",
     dieline: mode !== "print"
   };
@@ -427,7 +426,6 @@
     iso.innerHTML = isoSVG(state);
     applyLayout(iso, L);
     document.querySelectorAll("#chips .chip").forEach(function (c) { c.setAttribute("aria-pressed", String(c.dataset.name === state.name && c.dataset.no === state.no)); });
-    document.querySelectorAll("#acc .chip").forEach(function (c) { c.setAttribute("aria-pressed", String(c.dataset.k === state.acc)); });
     document.querySelectorAll("#bg .chip").forEach(function (c) { c.setAttribute("aria-pressed", String(c.dataset.k === state.bg)); });
     var ni = document.getElementById("nama"), no = document.getElementById("no");
     if (document.activeElement !== ni) ni.value = state.name;
@@ -444,7 +442,7 @@
     var svg = '<?xml version="1.0" encoding="UTF-8"?>\n' + host.innerHTML;
     host.remove();
     var slug = (state.no ? "lamp-" + state.no + "-" : "") + (state.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "kotak");
-    var filename = "kotak-25-" + slug + "-" + state.acc + (withDie ? "-dieline" : "") + ".svg";
+    var filename = "kotak-25-" + slug + (withDie ? "-dieline" : "") + ".svg";
     if (window.claude && window.claude.use) { if (dlApi) dlApi.save({ filename: filename, data: svg }).catch(function () {}); return; }
     var a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
@@ -468,7 +466,7 @@
         b.addEventListener("click", function () { state[key] = k; render(); }); h.appendChild(b);
       });
     }
-    opt("acc", ACCENTS, "acc"); opt("bg", BGS, "bg");
+    opt("bg", BGS, "bg");
     document.getElementById("nama").addEventListener("input", function (e) { state.name = e.target.value.trim() || "Dhiyanra"; render(); });
     document.getElementById("no").addEventListener("input", function (e) { state.no = e.target.value.trim(); render(); });
     document.getElementById("dl").addEventListener("change", function (e) { state.dieline = e.target.checked; render(); });
