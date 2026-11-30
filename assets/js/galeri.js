@@ -49,7 +49,7 @@ window.MKS_GALERI = {
     // ---- Desain baru (visualisasi Higgsfield). views: daftar foto sendiri, file di assets/img/produk/<file>.jpg + <file>-kecil.jpg
     {
       id: "mamakyra",
-      name: "Mama Kyra",
+      name: "Kyra",
       badge: "Baru",
       tagline: "Lampu keluarga, hangat untuk ruang tengah.",
       story: "Kap plisir putih di atas heksagon zaitun, bola krem, cincin zaitun, dan alas bunga krem. Tinggi sekitar 40 cm; nyala amber lembut untuk waktu cerita sebelum tidur.",
