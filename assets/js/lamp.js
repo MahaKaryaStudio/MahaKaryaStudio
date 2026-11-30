@@ -359,7 +359,7 @@
     const p = d.presets[edition];
     el.innerHTML =
       (p.photo
-        ? `<div class="edisi__stage stage edisi__stage--photo"><img src="${esc(p.photo)}" width="864" height="1080" alt="Lampu edisi ${esc(p.name)} menyala" loading="lazy" decoding="async" /><span class="fig__tag">${esc(d.photoLabel || "Foto asli")}</span></div>`
+        ? `<div class="edisi__stage stage edisi__stage--photo"><img src="${esc(p.photo)}" width="928" height="1152" alt="Lampu edisi ${esc(p.name)} menyala" loading="lazy" decoding="async" /><span class="fig__tag">${esc(d.photoLabel || "Foto asli")}</span></div>`
         : `<div class="edisi__stage stage" style="--dim:1"><div class="wall"></div><div class="glow"></div><div class="lamp">${A.renderLamp(cfg, { uid: "ed", on: true, dim: 0.95, dims: true, cover: true })}</div></div>`) +
       `<div class="edisi__side">` +
       `<div class="edisi__list" role="radiogroup" aria-label="Pilih edisi">${d.presets.map((q, i) => {

@@ -46,6 +46,59 @@ window.MKS_GALERI = {
       price: null,
       height: null,
     },
+    // ---- Desain baru (visualisasi Higgsfield). views: daftar foto sendiri, file di assets/img/produk/<file>.jpg + <file>-kecil.jpg
+    {
+      id: "mamakyra",
+      name: "Mama Kyra",
+      badge: "Baru",
+      tagline: "Lampu keluarga, hangat untuk ruang tengah.",
+      story: "Kap plisir putih di atas heksagon zaitun, bola krem, cincin zaitun, dan alas bunga krem. Tinggi sekitar 40 cm; nyala amber lembut untuk waktu cerita sebelum tidur.",
+      colors: [{ name: "Putih", hex: "#f8f5ee" }, { name: "Zaitun", hex: "#5c8040" }, { name: "Krem", hex: "#efe3cb" }],
+      parts: ["Kap silinder plisir, putih", "Badan heksagon, zaitun", "Badan bola, krem", "Badan cincin, zaitun", "Alas bunga, krem"],
+      room: "Ruang keluarga · bufet",
+      price: null,
+      height: 40,
+      views: [{ file: "mamakyra-siang", label: "Siang" }, { file: "mamakyra-malam", label: "Malam" }, { file: "mamakyra-rib", label: "Varian rib" }],
+    },
+    {
+      id: "aca",
+      name: "Aca",
+      badge: "Baru",
+      tagline: "Lampu mungil untuk kamar anak.",
+      story: "Kap kerucut putih, bola salmon, dan alas bulat zaitun. Ringkas sekitar 24 cm, pas di meja samping tempat tidur anak, dengan cahaya hangat yang tidak menyilaukan.",
+      colors: [{ name: "Putih", hex: "#f8f5ee" }, { name: "Salmon", hex: "#e8836f" }, { name: "Zaitun", hex: "#5c8040" }],
+      parts: ["Kap kerucut, putih", "Badan bola, salmon", "Alas bulat, zaitun"],
+      room: "Kamar anak · meja samping",
+      price: null,
+      height: 24,
+      views: [{ file: "aca-siang", label: "Siang" }, { file: "aca-malam", label: "Malam" }],
+    },
+    {
+      id: "rusa",
+      name: "Lampu Tidur Rusa",
+      badge: "Baru",
+      tagline: "Anak rusa bergaris rib dengan bola cahaya di punggung.",
+      story: "Satu badan utuh berwarna hijau sage dengan alur rib vertikal, tanpa sambungan. Bola difuser putih susu di punggungnya menyala amber lembut untuk menemani bayi tidur. Sekitar 16 × 15 cm.",
+      colors: [{ name: "Sage", hex: "#9fb8a3" }, { name: "Putih susu", hex: "#f4f1ea" }],
+      parts: ["Badan rusa rib, sage (satu cetakan)", "Bola difuser, putih susu"],
+      room: "Kamar bayi · rak",
+      price: null,
+      height: 15,
+      views: [{ file: "rusa-siang", label: "Siang" }, { file: "rusa-malam", label: "Malam" }],
+    },
+    {
+      id: "kubah",
+      name: "Lampu Tidur Kubah",
+      badge: "Baru",
+      tagline: "Lampu malam tanpa kabel, cahaya amber redup.",
+      story: "Kap kubah krem dengan garis lapisan halus di atas alas sage yang membulat, tanpa sudut tajam. Tinggi sekitar 14 cm, cukup redup untuk menyusui malam hari.",
+      colors: [{ name: "Krem", hex: "#efe3cb" }, { name: "Sage", hex: "#9fb8a3" }],
+      parts: ["Kap kubah, krem", "Alas membulat dengan tombol, sage"],
+      room: "Kamar bayi · rak dinding",
+      price: null,
+      height: 14,
+      views: [{ file: "kubah-malam", label: "Malam" }],
+    },
   ],
 };
 
@@ -64,16 +117,21 @@ window.MKS_GALERI = {
     { k: "video", label: "Video" },
   ];
 
-  const media = (it, k) => k === "video"
+  // Item dengan views: [{file,label}] memakai foto sendiri; item lama memakai VIEWS bawaan.
+  const viewsOf = (it) => it.views ? it.views.map((v) => ({ k: v.file, label: v.label, custom: true })) : VIEWS;
+  const media = (it, k) => it.views
+    ? `<img src="${DIR}${k}.jpg" width="928" height="1152" alt="Lampu ${esc(it.name)}, ${esc((it.views.find((v) => v.file === k) || {}).label || "")}" loading="lazy" decoding="async" />`
+    : k === "video"
     ? `<video class="gal__vid" src="${DIR}${it.id}-video.mp4" poster="${DIR}${it.id}-video.jpg" muted loop playsinline preload="none" aria-label="Video lampu ${esc(it.name)} menyala"></video>`
     : `<img src="${DIR}${it.id}-${k}.jpg" width="1080" height="1350" alt="Lampu ${esc(it.name)}, foto ${k === "studio" ? "studio" : k === "kamar" ? "di kamar tidur" : "di ruang tamu"}" loading="lazy" decoding="async" />`;
 
   root.innerHTML = G.items.map((it, i) => {
+    const views = viewsOf(it), first = it.views ? views[0].k : "kamar";
     const wa = `Halo MahaKarya Studio, saya tertarik lampu ${it.name}. Boleh info harga, ukuran, dan waktu produksinya?`;
     return `<article class="gal" data-gal="${i}">
-      <div class="gal__media" data-gal-media>${media(it, "kamar")}</div>
-      <div class="gal__thumbs" role="tablist" aria-label="Foto lampu ${esc(it.name)}">${VIEWS.map((v) =>
-        `<button type="button" role="tab" class="gal__thumb${v.k === "kamar" ? " is-on" : ""}" aria-selected="${v.k === "kamar"}" data-view="${v.k}" title="${v.label}"><img src="${DIR}${it.id}-${v.k}-kecil.jpg" width="160" height="200" alt="" loading="lazy" />${v.k === "video" ? '<span class="gal__play" aria-hidden="true">▶</span>' : ""}<span class="gal__lbl">${v.label}</span></button>`).join("")}</div>
+      ${it.badge ? `<span class="gal__badge">${esc(it.badge)}</span>` : ""}<div class="gal__media" data-gal-media>${media(it, first)}</div>
+      <div class="gal__thumbs" role="tablist" aria-label="Foto lampu ${esc(it.name)}">${views.length < 2 ? "" : views.map((v) =>
+        `<button type="button" role="tab" class="gal__thumb${v.k === first ? " is-on" : ""}" aria-selected="${v.k === first}" data-view="${v.k}" title="${esc(v.label)}"><img src="${DIR}${v.custom ? v.k : it.id + "-" + v.k}-kecil.jpg" width="160" height="200" alt="" loading="lazy" />${v.k === "video" ? '<span class="gal__play" aria-hidden="true">▶</span>' : ""}<span class="gal__lbl">${v.label}</span></button>`).join("")}</div>
       <div class="gal__body">
         <h3>${esc(it.name)}</h3>
         <p class="gal__tag">${esc(it.tagline)}</p>

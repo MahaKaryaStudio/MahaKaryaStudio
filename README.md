@@ -21,7 +21,7 @@ Keputusan harga & produk (dari riset pasar di `reports/`, ringkasnya):
 
 ## Galeri produk (`#galeri`)
 
-Tiga lampu jadi (Dhiyanra, Claretta, Dayanara; id file lama: tetes, berlian, pilin) dengan foto studio, kamar, ruang tamu, dan video, di antara bagian "Kenapa rakitan" dan "Lima edisi". Data (nama, cerita, warna, bagian, harga, tinggi) dan catatan visualisasi ada di atas `assets/js/galeri.js`; media di `assets/img/produk/` (foto 1080×1350 + versi `-kecil`, video 540×960 tanpa suara + poster). Ganti file dengan nama yang sama untuk memperbarui foto. Sumber asli: folder Google Drive pemilik (PNG 2048 px, MP4 720×1280).
+Lampu jadi: Dhiyanra, Claretta, Dayanara (id file lama: tetes, berlian, pilin) plus desain baru Mama Kyra, Aca, Lampu Tidur Rusa, Lampu Tidur Kubah (item dengan `views`, file `assets/img/produk/<file>.jpg`) dengan foto studio, kamar, ruang tamu, dan video, di antara bagian "Kenapa rakitan" dan "Lima edisi". Data (nama, cerita, warna, bagian, harga, tinggi) dan catatan visualisasi ada di atas `assets/js/galeri.js`; media di `assets/img/produk/` (foto 1080×1350 + versi `-kecil`, video 540×960 tanpa suara + poster). Ganti file dengan nama yang sama untuk memperbarui foto. Sumber asli: folder Google Drive pemilik (PNG 2048 px, MP4 720×1280).
 
 ## Gambar bagian & edisi lampu rakitan
 
@@ -33,7 +33,7 @@ Kartu "Bagian satuan" dan panggung "Lima edisi" siap memakai gambar realistis
   Jenis `head` (plisir, kerucut, kotak × gading, putih), `body` (bola, kubus, cincin,
   heksa, silinder) dan `base` (bulat, segitiga, kotak, bunga) × krem, hitam, bata,
   zaitun, salmon. Total 51 gambar; bagian tanpa gambar tetap memakai ilustrasi.
-- Edisi: `presets[i].photo`, misalnya `assets/img/parts/edisi-kebun.jpg`, rasio 4:5.
+- Edisi: `presets[i].photo` (sudah terisi visualisasi Higgsfield `assets/img/parts/edisi-*.jpg`, 928×1152).
 - Label pojok gambar diatur di `photoLabel`.
 
 ## Isi halaman koleksi
