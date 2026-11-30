@@ -62,7 +62,7 @@ window.MKS_GALERI = {
     },
     {
       id: "aca",
-      name: "Aca",
+      name: "Alya",
       badge: "Baru",
       tagline: "Lampu mungil untuk kamar anak.",
       story: "Kap kerucut putih, bola salmon, dan alas bulat zaitun. Ringkas sekitar 24 cm, pas di meja samping tempat tidur anak, dengan cahaya hangat yang tidak menyilaukan.",
