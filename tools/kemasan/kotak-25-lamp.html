@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kotak LAMP Revisi</title>
+<!--
+  Revisi desain kotak "LAMP 01. -Dhiyanra-" (Canva) ke kotak kirim 25 × 25 × 25 cm, RSC / FEFCO 0201.
+  Satu desain umum: yang berubah hanya NAMA + NOMOR lampu. Warna aksen (ungu/mawar) dan latar (putih/kraft) bisa dipilih.
+  URL: ?nama=Dhiyanra&no=01&aksen=ungu|mawar&latar=putih|kraft&mode=print|proof
+  Satuan SVG = mm. Bleed 5 mm. Ukuran berkas 1045 × 510 mm. Huruf: Fraunces, Inter, DM Mono (assets/vendor/fonts).
+  Ekspor PDF: node tools/kemasan/ekspor-lamp.js
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400..600&display=swap" />
+<style>
+  @font-face { font-family: "Fraunces"; font-style: normal; font-weight: 300 600; src: url("../../assets/vendor/fonts/fraunces-latin-opsz-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Inter"; font-style: normal; font-weight: 400 600; src: url("../../assets/vendor/fonts/inter-latin-wght-normal.woff2") format("woff2"); }
+  @font-face { font-family: "DM Mono"; font-style: normal; font-weight: 400; src: url("../../assets/vendor/fonts/dm-mono-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "DM Mono"; font-style: normal; font-weight: 500; src: url("../../assets/vendor/fonts/dm-mono-latin-500-normal.woff2") format("woff2"); }
+
+  :root { --bg: #f6f4f9; --fg: #1d1a24; --fg-2: #5d5868; --edge: #dcd7e6; --panel: #fff; --acc: #43389a; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #121018; --fg: #ece9f3; --fg-2: #a9a3b6; --edge: rgba(236,233,243,.14); --panel: #1b1824; --acc: #a99ff0; }
+  }
+  :root[data-theme="dark"] { --bg: #121018; --fg: #ece9f3; --fg-2: #a9a3b6; --edge: rgba(236,233,243,.14); --panel: #1b1824; --acc: #a99ff0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-family: Fraunces, Georgia, serif; font-weight: 300; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; margin: 0 0 6px; letter-spacing: -0.02em; }
+  h1 b { font-family: Inter, sans-serif; font-weight: 600; color: var(--acc); letter-spacing: -0.03em; }
+  h2 { font-size: 18px; font-weight: 600; margin: 0 0 10px; }
+  .sub { color: var(--fg-2); margin: 0 0 20px; max-width: 72ch; }
+  .label { font-family: "DM Mono", monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-2); }
+  .bar { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: end; padding: 16px; border: 1px solid var(--edge); border-radius: 12px; background: var(--panel); margin-bottom: 20px; }
+  .field { display: grid; gap: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--edge); background: transparent; color: var(--fg); cursor: pointer; min-height: 40px; }
+  .chip small { font-family: "DM Mono", monospace; color: var(--fg-2); margin-right: 6px; font-size: 12px; }
+  .chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .chip[aria-pressed="true"] small { color: inherit; opacity: .7; }
+  .chip:active { opacity: .8; }
+  input[type="text"] { font: inherit; padding: 8px 12px; min-height: 40px; border-radius: 8px; border: 1px solid var(--edge); background: transparent; color: var(--fg); font-size: 16px; }
+  #nama { width: 170px; } #no { width: 70px; }
+  .toggle { display: flex; gap: 8px; align-items: center; min-height: 40px; }
+  .btn { font: inherit; font-size: 14px; font-weight: 500; padding: 9px 16px; min-height: 40px; border-radius: 8px; border: 0; background: var(--fg); color: var(--bg); cursor: pointer; }
+  .btn--ghost { background: transparent; color: var(--fg); border: 1px solid var(--edge); }
+  .btn:active { opacity: .85; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  @media (min-width: 1024px) { .grid { grid-template-columns: 360px 1fr; } }
+  .card { border: 1px solid var(--edge); border-radius: 12px; background: var(--panel); padding: 16px; min-width: 0; }
+  .card svg { display: block; width: 100%; height: auto; }
+  .eval { margin-top: 20px; display: grid; gap: 20px; grid-template-columns: 1fr; }
+  @media (min-width: 1024px) { .eval { grid-template-columns: 1fr 1fr; } }
+  .eval ol, .eval ul { margin: 0; padding-left: 20px; }
+  .eval li { margin: 0 0 10px; }
+  .eval li b { font-weight: 600; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--fg-2); margin-top: 10px; }
+  .legend i { display: inline-block; width: 22px; height: 0; border-top: 2px solid #e4002b; vertical-align: middle; margin-right: 6px; }
+  .legend i.d { border-top: 2px dashed #0077c8; }
+  .legend i.s { border-top: 1px dotted #18a058; }
+  body.is-print { background: #fff; }
+  body.is-print .ui { display: none; }
+  body.is-print #flat-host svg { width: 1045mm; height: 510mm; }
+  @page { size: 1045mm 510mm; margin: 0; }
+</style>
+</head>
+<body>
+<div class="wrap ui">
+  <p class="label">MahaKarya Studio · kemasan · revisi</p>
+  <h1>Kotak <b>LAMP</b> 25 × 25 × 25 cm</h1>
+  <p class="sub">Revisi dari desain Canva "LAMP 01. -Dhiyanra-". Konsepnya tetap: nomor lampu, nama tebal berstrip, gambar garis lampu dengan gelombang, tagline melengkung, blok vertikal MAHA KARYA STUDIO, dan lingkaran deskripsi. Yang berganti per kotak hanya nama dan nomor.</p>
+
+  <div class="bar">
+    <div class="field"><span class="label">Lampu</span><div class="chips" id="chips"></div></div>
+    <div class="field"><label class="label" for="nama">Nama lain</label><input type="text" id="nama" maxlength="16" autocomplete="off" /></div>
+    <div class="field"><label class="label" for="no">Nomor</label><input type="text" id="no" maxlength="3" autocomplete="off" inputmode="numeric" /></div>
+    <div class="field"><span class="label">Aksen</span><div class="chips" id="acc"></div></div>
+    <div class="field"><span class="label">Bahan karton</span><div class="chips" id="bg"></div></div>
+    <label class="toggle"><input type="checkbox" id="dl" checked /> Garis potong &amp; lipat</label>
+    <button class="btn" id="dl-svg" type="button">Unduh SVG</button>
+    <button class="btn btn--ghost" id="dl-svg-proof" type="button">Unduh SVG + garis</button>
+  </div>
+
+  <div class="grid">
+    <div class="card"><p class="label" style="margin:0 0 8px">Pratinjau terlipat</p><div id="iso-host"></div></div>
+    <div class="card" style="overflow-x:auto"><p class="label" style="margin:0 0 8px">Bentangan · 1045 × 510 mm termasuk bleed 5 mm</p><div id="flat-host-preview"></div>
+      <div class="legend"><span><i></i>Potong</span><span><i class="d"></i>Lipat</span><span><i class="s"></i>Batas aman 6 mm</span></div></div>
+  </div>
+
+  <div class="eval">
+    <div class="card">
+      <h2>Evaluasi desain awal</h2>
+      <ol>
+        <li><b>Nama pink muda nyaris tidak terbaca.</b> Di atas putih kontrasnya sekitar 1,6 : 1, di atas kraft lebih rendah lagi (terlihat di mockup). Minimal 3 : 1 untuk judul besar. Revisi: nama memakai aksen tua; pink muda hanya jadi warna isian (pita kap, tutup).</li>
+        <li><b>Proporsi mockup salah.</b> Mockup memakai kotak tegak, padahal kotak kirim lampu 25 × 25 × 25 cm. Tata letak poster 3 : 4 tidak bisa dipindah begitu saja ke sisi persegi; revisi menyusun ulang untuk panel 25 × 25.</li>
+        <li><b>Paragraf deskripsi terlalu panjang dan rata kiri-kanan.</b> Di sisi 25 cm hurufnya jadi ±3 mm dengan celah antarkata yang lebar. Isinya juga abstrak ("manifestasi filosofi", "instrumen pencahayaan") dan klaim "tanggung jawab lingkungan" tanpa bukti bisa dibaca sebagai greenwashing. Revisi: 3 kalimat, rata kiri, klaimnya dijelaskan (PLA berbahan tanaman, bagian bisa diganti).</li>
+        <li><b>Tagline</b> "Defined Space With Sustainable art": kapitalisasi tidak konsisten dan "Defined" terbaca sebagai bentuk lampau. Revisi: "Define your space with sustainable art." Teks melengkung yang memotong garis lampu diberi halo putih supaya keduanya tetap terbaca.</li>
+        <li><b>Tidak ada informasi wajib kemasan:</b> batas LED 5 W, isi kotak, kontak, tanda penanganan (atas, mudah pecah, jaga kering), kode rakitan. Revisi menambahkannya di satu sisi.</li>
+        <li><b>Dua sistem merek.</b> Blok MAHA KARYA STUDIO ungu berbeda dengan logo lampu, huruf, dan warna di web. Tidak salah, tapi pilih satu supaya kotak, web, dan Instagram terasa satu merek.</li>
+        <li><b>Kraft menggelapkan warna.</b> Pink dan ungu di atas kraft butuh tinta putih di bawahnya (biaya tambahan). Karton putih (duplex / white kraft) memberi warna paling dekat dengan desain.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2>Yang dipertahankan dan diubah</h2>
+      <ul>
+        <li><b>Depan dan belakang:</b> poster LAMP + nama (keduanya sama, jadi kotak selalu terlihat bermerek dari sisi mana pun di rak).</li>
+        <li><b>Samping kanan:</b> lingkaran deskripsi, teks dipendekkan.</li>
+        <li><b>Samping kiri:</b> info wajib: keamanan, isi kotak (dicentang saat packing: Zafira / Arin / Sekar, kit, bohlam), kode rakitan, kontak, tanda penanganan.</li>
+        <li><b>Tutup atas:</b> aksen penuh dengan nama, seperti mockup.</li>
+        <li><b>Huruf:</b> Fraunces (LAMP 01.), Inter tebal membulat (nama), DM Mono (tagline, blok logo). Semua tersimpan di repo, jadi PDF tercetak sama dengan pratinjau dan tidak bergantung pada Canva.</li>
+        <li><b>Penomoran:</b> 01 Dhiyanra, 02 Claretta, 03 Dayanara (galeri), 04–08 lima edisi, Rakitanmu tanpa nomor ("CUSTOM."). Ubah di kolom Nomor bila urutannya lain.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="flat-host"></div>
+
+<script>
+(function () {
+  "use strict";
+  var LAMPS = [["Dhiyanra", "01"], ["Claretta", "02"], ["Dayanara", "03"], ["Nindaswari", "04"], ["Novi", "05"], ["Kirana", "06"], ["Alatas", "07"], ["Marsya", "08"], ["Rakitanmu", ""]];
+  var ACCENTS = {
+    ungu: { name: "Ungu", acc: "#43389a", tint: "#d9d4f1", dark: "#2e2570" },
+    mawar: { name: "Mawar", acc: "#a23e6a", tint: "#ecc9d8", dark: "#7a2c4f" }
+  };
+  var BGS = { putih: { name: "Putih (disarankan)", bg: "#ffffff" }, kraft: { name: "Kraft", bg: "#c9a97c" } };
+  var CONTACT = { ig: "@maha.karyastudioid", wa: "0851 1050 4229", web: "mahakaryastudio.github.io/MahaKaryaStudio" };
+  var INK = "#1d1a24", INK2 = "#4f4a5a";
+  var SERIF = "Fraunces, Georgia, serif", SANS = "Inter, Arial, sans-serif", MONO = "'DM Mono', 'Courier New', monospace";
+  var TAGLINE = "Define your space with sustainable art.";
+
+  var B = 5, P = 250, F = 125, G = 35, SLOT = 2, SAFE = 6;
+  var W = B * 2 + G + P * 4, H = B * 2 + F * 2 + P;
+  var X0 = B, px = [0, 1, 2, 3].map(function (i) { return X0 + G + P * i; });
+  var yTop = B, yBody = B + F, yBot = B + F + P, yEnd = B + F * 2 + P;
+
+  var q = new URLSearchParams(location.search);
+  var mode = q.get("mode");
+  var state = {
+    name: q.get("nama") || "Dhiyanra",
+    no: q.has("no") ? q.get("no") : "01",
+    acc: ACCENTS[q.get("aksen")] ? q.get("aksen") : "ungu",
+    bg: BGS[q.get("latar")] ? q.get("latar") : "putih",
+    dieline: mode !== "print"
+  };
+  var uid = 0;
+
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function txt(x, y, s, o) {
+    o = o || {};
+    var a = ['x="' + x + '"', 'y="' + y + '"', 'font-family="' + (o.ff || SANS) + '"', 'font-size="' + (o.fs || 4) + '"', 'fill="' + (o.fill || INK) + '"'];
+    if (o.fw) a.push('font-weight="' + o.fw + '"');
+    if (o.ls) a.push('letter-spacing="' + o.ls + '"');
+    if (o.anchor) a.push('text-anchor="' + o.anchor + '"');
+    if (o.cls) a.push('class="' + o.cls + '"');
+    if (o.extra) a.push(o.extra);
+    return "<text " + a.join(" ") + ">" + s + "</text>";
+  }
+  function lampLabel(no) { return no ? "LAMP " + esc(no) + "." : "CUSTOM."; }
+
+  // Nama tebal membulat: Inter 600 + garis tepi sewarna berujung bulat. Strip kiri-kanan menyesuaikan lebar nama.
+  function bigName(cx, y, name, maxW, maxFs, color) {
+    return '<g class="bn" data-cx="' + cx + '" data-maxw="' + maxW + '" data-maxfs="' + maxFs + '">' +
+      '<text class="bn-t" x="' + cx + '" y="' + y + '" text-anchor="middle" font-family="' + SANS + '" font-weight="600" font-size="' + maxFs + '" letter-spacing="-0.02em" fill="' + color + '" stroke="' + color + '" stroke-width="' + (maxFs * 0.085).toFixed(2) + '" stroke-linejoin="round" paint-order="stroke">' + esc(name) + "</text>" +
+      '<rect class="bn-l" x="0" y="0" width="1" height="1" rx="1" fill="' + color + '"/><rect class="bn-r" x="0" y="0" width="1" height="1" rx="1" fill="' + color + '"/></g>';
+  }
+
+  // Gambar garis lampu (satuan: lebar kap bawah 120). Titik acuan: tengah atas kap.
+  function lamp(cx, top, s, a) {
+    var t = 'transform="translate(' + cx + ',' + top + ') scale(' + s + ')"';
+    var st = 'stroke="' + INK + '" stroke-width="' + (1.7 / Math.max(s, .6)).toFixed(2) + '" stroke-linejoin="round" stroke-linecap="round"';
+    return "<g " + t + ">" +
+      '<path d="M-23 64 L23 64 L47 121 C49 138 -49 138 -47 121 Z" fill="#fff" ' + st + "/>" +
+      '<path d="M-45 123.5 L0 121.6 C6 121.4 8.5 126.5 2.5 129 C-7 132 -30 127 -45 123.5 Z" fill="' + a.acc + '"/>' +
+      '<path d="M45 119.6 L0 121.6 C-6 121.8 -8.5 116.6 -2.5 114.3 C7 111.4 30 116 45 119.6 Z" fill="' + a.acc + '"/>' +
+      '<path d="M-27 7 Q0 -3 27 7 L61 62 L-61 62 Z" fill="#fff" ' + st + "/>" +
+      '<path d="M-59 58.6 L59 58.6 L61 62 L-61 62 Z" fill="' + a.acc + '"/>' +
+      "</g>";
+  }
+
+  // Blok vertikal MAHA / KARYA / STUDIO (dari desain awal)
+  function blocks(x, y, s, a) {
+    var words = ["MAHA", "KARYA", "STUDIO"], out = "", w = 11 * s, step = 8.6 * s, pad = 5.2 * s;
+    words.forEach(function (wd, i) {
+      var bx = x + i * (w + 2.2 * s), h = pad * 2 + step * wd.length - 2 * s;
+      out += '<rect x="' + bx + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + a.acc + '"/>';
+      wd.split("").forEach(function (ch, j) {
+        out += txt(bx + w / 2, y + pad + step * j + 6.2 * s, ch, { ff: MONO, fs: 8 * s, fill: "#fff", fw: 500, anchor: "middle" });
+      });
+    });
+    return out;
+  }
+
+  function halo(bgc) { return 'stroke="' + bgc + '" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke"'; }
+
+  function poster(x, y, st, a, bgc) {
+    var s = "", id = "arc" + (uid++);
+    s += txt(x + 125, y + 30, lampLabel(st.no), { ff: SERIF, fs: 15, fw: 300, anchor: "middle", ls: "0.02em", extra: 'style="font-variation-settings:\'opsz\' 72"' });
+    s += bigName(x + 125, y + 62, st.name, 168, 30, a.acc);
+    s += lamp(x + 125, y + 80, 1, a);
+    s += '<path id="' + id + '" d="M' + (x + 18) + " " + (y + 150) + " Q" + (x + 125) + " " + (y + 196) + " " + (x + 236) + " " + (y + 138) + '" fill="none"/>';
+    s += '<text font-family="' + MONO + '" font-weight="500" font-size="6.4" fill="' + a.acc + '" ' + halo(bgc) + '><textPath href="#' + id + '" startOffset="50%" text-anchor="middle">“' + TAGLINE + "”</textPath></text>";
+    s += blocks(x + 199, y + 176, 0.82, a);
+    return s;
+  }
+
+  function wrapText(x, y, str, maxW, lh, o) {
+    return '<text class="wrap" data-x="' + x + '" data-y="' + y + '" data-maxw="' + maxW + '" data-lh="' + lh + '" font-family="' + (o.ff || SANS) + '" font-size="' + o.fs + '" fill="' + (o.fill || INK) + '"' + (o.fw ? ' font-weight="' + o.fw + '"' : "") + ">" + esc(str) + "</text>";
+  }
+
+  function circleSide(x, y, st, a, bgc) {
+    var s = "";
+    s += '<circle cx="' + (x + 125) + '" cy="' + (y + 127) + '" r="108" fill="none" stroke="' + a.acc + '" stroke-width="4"/>';
+    s += txt(x + 125, y + 44, lampLabel(st.no), { ff: SERIF, fs: 8.5, fw: 300, anchor: "middle" });
+    s += bigName(x + 125, y + 62, st.name, 112, 17, a.acc);
+    s += lamp(x + 125, y + 70, 0.5, a);
+    var who = st.no ? esc(st.name) + " (LAMP " + esc(st.no) + ")" : esc(st.name);
+    var desc = who + " dicetak 3D dari PLA, plastik berbahan dasar tanaman. Kap, badan, dan alas disambung ulir tanpa lem, jadi bagian yang retak atau ingin diganti warnanya bisa ditukar tanpa membuang lampunya. Itu yang kami sebut sustainable art.";
+    s += '<rect class="wrapbox" x="' + (x + 44) + '" y="' + (y + 142) + '" width="162" height="40" rx="5" fill="' + bgc + '" stroke="' + INK + '" stroke-width="0.6"/>';
+    s += wrapText(x + 51, y + 152.5, desc.replace(/&amp;/g, "&"), 148, 6.1, { fs: 4.3 });
+    s += txt(x + 125, y + 210, "Define your space with sustainable art.", { ff: MONO, fs: 3.6, fw: 500, fill: a.acc, anchor: "middle" });
+    return s;
+  }
+
+  function cb(x, y, c) { return '<rect x="' + x + '" y="' + y + '" width="4.6" height="4.6" rx="0.6" fill="none" stroke="' + c + '" stroke-width="0.5"/>'; }
+  function icoUp(x, y, c) { return '<g transform="translate(' + x + ',' + y + ')" fill="none" stroke="' + c + '" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12V3M2 5.5l2.5-2.5 2.5 2.5M9.5 12V3M7 5.5l2.5-2.5 2.5 2.5M1.5 13.2h11"/></g>'; }
+  function icoGlass(x, y, c) { return '<g transform="translate(' + x + ',' + y + ')" fill="none" stroke="' + c + '" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 1.5h7l-.6 4.8a2.9 2.9 0 0 1-5.8 0z"/><path d="M7 9.2v3.3M4.5 12.8h5M6.6 1.6l.9 2.1-1.2 1.3.9 1.6"/></g>'; }
+  function icoDry(x, y, c) { return '<g transform="translate(' + x + ',' + y + ')" fill="none" stroke="' + c + '" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 7a5.5 5.5 0 0 1 11 0z"/><path d="M7 7v4.6a1.3 1.3 0 0 1-2.6 0M7 1.5V.8"/><path d="M3 .9l-.6 1.4M11.6.9l-.6 1.4"/></g>'; }
+
+  function infoSide(x, y, st, a, bgc) {
+    var s = "", H1 = { ff: MONO, fs: 3.4, fill: a.acc, fw: 500, ls: 0.6 };
+    s += '<rect x="' + (x + 12) + '" y="' + (y + 12) + '" width="226" height="13" fill="' + a.acc + '"/>';
+    s += txt(x + 18, y + 20.6, lampLabel(st.no) + "  " + esc(st.name).toUpperCase(), { ff: MONO, fs: 4.2, fill: "#fff", fw: 500, ls: 0.5 });
+    s += txt(x + 232, y + 20.6, "LAMPU MEJA RAKITAN", { ff: MONO, fs: 3.2, fill: "#fff", anchor: "end", ls: 0.5 });
+    // keamanan
+    s += txt(x + 16, y + 36, "SEBELUM MENYALAKAN", H1);
+    var rules = [["Bohlam LED maksimal 5 W.", "PLA mulai melunak di sekitar 55 °C. Jangan pakai pijar/halogen."],
+                 ["Jauhkan dari panas.", "Hindari matahari langsung, dasbor mobil, dan kompor."],
+                 ["Kit kelistrikan bertanda SNI/K3L.", "Lampu rakitan ini bukan produk bersertifikat SNI."],
+                 ["Perawatan.", "Lap kain kering atau sedikit lembap. Hindari alkohol dan tiner."]];
+    rules.forEach(function (r, i) {
+      var yy = y + 45 + i * 11.5;
+      s += '<circle cx="' + (x + 17.5) + '" cy="' + (yy - 1.2) + '" r="1" fill="' + a.acc + '"/>';
+      s += txt(x + 22, yy, r[0], { fs: 3.7, fw: 600 });
+      s += txt(x + 22, yy + 4.8, r[1], { fs: 3.3, fill: INK2 });
+    });
+    // isi kotak
+    var by = y + 96;
+    s += '<rect x="' + (x + 12) + '" y="' + by + '" width="226" height="50" rx="3" fill="none" stroke="' + a.acc + '" stroke-width="0.6"/>';
+    s += txt(x + 18, by + 9, "ISI KOTAK INI", H1);
+    s += txt(x + 232, by + 9, "dicentang saat dikemas", { fs: 3, fill: INK2, anchor: "end" });
+    var items = [["Zafira", "kap + 1 badan + alas"], ["Arin", "kap + 2 badan + alas"], ["Sekar", "kap + 3 badan + alas"], ["Kit kelistrikan", "kabel 1,5 m + saklar"], ["Bohlam LED", "E27, maks 5 W"], ["Bagian satuan", "..................."]];
+    items.forEach(function (it, i) {
+      var cx = x + 18 + (i % 2) * 110, cy = by + 15 + Math.floor(i / 2) * 11.5;
+      s += cb(cx, cy, INK);
+      s += txt(cx + 7, cy + 2.6, it[0], { fs: 3.6, fw: 600 });
+      s += txt(cx + 7, cy + 6.9, it[1], { fs: 3, fill: INK2 });
+    });
+    // kode + kontak
+    var ky = y + 156;
+    s += txt(x + 16, ky, "KODE RAKITAN", H1);
+    s += txt(x + 16, ky + 10, "MK-", { ff: MONO, fs: 5, fw: 500 });
+    s += '<line x1="' + (x + 28) + '" y1="' + (ky + 10.5) + '" x2="' + (x + 112) + '" y2="' + (ky + 10.5) + '" stroke="' + INK + '" stroke-width="0.4"/>';
+    s += txt(x + 124, ky, "HUBUNGI KAMI", H1);
+    s += txt(x + 124, ky + 7, "WA " + CONTACT.wa, { ff: MONO, fs: 3.8, fw: 500 });
+    s += txt(x + 124, ky + 12.5, "IG " + CONTACT.ig, { ff: MONO, fs: 3.8, fw: 500 });
+    s += txt(x + 16, ky + 20, "Bagian retak atau ingin ganti warna? Sebutkan kode ini saat chat.", { fs: 3.1, fill: INK2 });
+    // penanganan
+    var hy = y + 186;
+    s += '<line x1="' + (x + 16) + '" y1="' + hy + '" x2="' + (x + 234) + '" y2="' + hy + '" stroke="' + a.acc + '" stroke-width="0.5"/>';
+    s += icoUp(x + 16, hy + 7, INK) + icoGlass(x + 34, hy + 7, INK) + icoDry(x + 52, hy + 7, INK);
+    s += txt(x + 16, hy + 29, "Sisi ini ke atas · Mudah pecah · Jaga tetap kering", { fs: 3, fill: INK2 });
+    s += txt(x + 74, hy + 11, "Saat tiba, cek kardus sebelum tanda tangan;", { fs: 3.3 });
+    s += txt(x + 74, hy + 15.6, "kalau penyok, foto dulu sebelum dibuka.", { fs: 3.3 });
+    s += txt(x + 16, hy + 40, CONTACT.web, { ff: MONO, fs: 3, fill: INK2 });
+    s += txt(x + 234, hy + 40, "Dicetak di Jakarta", { fs: 3, fill: INK2, anchor: "end" });
+    return s;
+  }
+
+  function topFlap(x, y, st, a, flipText) {
+    var s = "";
+    s += txt(x + 125, y + 40, lampLabel(st.no), { ff: SERIF, fs: 10, fw: 300, fill: "#fff", anchor: "middle" });
+    s += bigName(x + 125, y + 68, st.name, 150, 22, a.tint);
+    s += txt(x + 125, y + 88, flipText, { ff: MONO, fs: 3.6, fill: "#fff", anchor: "middle", ls: 0.8, fw: 500 });
+    return s;
+  }
+  function plainFlap(x, y, label, flip, c) {
+    var t = flip ? ' transform="rotate(180 ' + (x + 125) + " " + (y + 62.5) + ')"' : "";
+    return "<g" + t + ">" + txt(x + 125, y + 64, label, { ff: MONO, fs: 3, fill: c, anchor: "middle", ls: 0.8 }) + "</g>";
+  }
+
+  function outline() {
+    var d = "M" + px[0] + " " + yBody;
+    for (var i = 0; i < 4; i++) { var xa = px[i] + (i === 0 ? 0 : SLOT), xb = px[i] + P - (i === 3 ? 0 : SLOT); d += " L" + xa + " " + yBody + " L" + xa + " " + yTop + " L" + xb + " " + yTop + " L" + xb + " " + yBody; }
+    d += " L" + (px[3] + P) + " " + yBot;
+    for (var j = 3; j >= 0; j--) { var xa2 = px[j] + (j === 0 ? 0 : SLOT), xb2 = px[j] + P - (j === 3 ? 0 : SLOT); d += " L" + xb2 + " " + yBot + " L" + xb2 + " " + yEnd + " L" + xa2 + " " + yEnd + " L" + xa2 + " " + yBot; }
+    return d + " L" + px[0] + " " + yBot + " L" + X0 + " " + (yBot - 8) + " L" + X0 + " " + (yBody + 8) + " Z";
+  }
+  function dieline() {
+    var s = '<g id="dieline" fill="none"><path d="' + outline() + '" stroke="#e4002b" stroke-width="0.5"/>';
+    var cr = 'stroke="#0077c8" stroke-width="0.5" stroke-dasharray="3 2"', sf = 'stroke="#18a058" stroke-width="0.3" stroke-dasharray="0.6 1.2"';
+    for (var i = 0; i < 4; i++) {
+      var xa = px[i] + (i === 0 ? 0 : SLOT), xb = px[i] + P - (i === 3 ? 0 : SLOT);
+      s += '<line x1="' + xa + '" y1="' + yBody + '" x2="' + xb + '" y2="' + yBody + '" ' + cr + '/><line x1="' + xa + '" y1="' + yBot + '" x2="' + xb + '" y2="' + yBot + '" ' + cr + '/><line x1="' + px[i] + '" y1="' + yBody + '" x2="' + px[i] + '" y2="' + yBot + '" ' + cr + "/>";
+      [[yBody, P], [yTop, F], [yBot, F]].forEach(function (r) { s += '<rect x="' + (px[i] + SAFE) + '" y="' + (r[0] + SAFE) + '" width="' + (P - SAFE * 2) + '" height="' + (r[1] - SAFE * 2) + '" ' + sf + "/>"; });
+    }
+    ["DEPAN", "SAMPING KANAN", "BELAKANG", "SAMPING KIRI"].forEach(function (l, i) { s += txt(px[i] + 125, yBody + 3.6, l, { ff: MONO, fs: 2.6, fill: "#e4002b", anchor: "middle" }); });
+    return s + txt(X0 + 17.5, yBody + 125, "LEM", { ff: MONO, fs: 2.8, fill: "#e4002b", anchor: "middle" }) + "</g>";
+  }
+
+  function art(st) {
+    var a = ACCENTS[st.acc], bgc = BGS[st.bg].bg, s = "";
+    s += '<rect width="' + W + '" height="' + H + '" fill="' + bgc + '"/>';
+    // tutup atas luar (panel 1 & 3) aksen penuh, dilebihkan 1 mm melewati lipatan
+    [0, 2].forEach(function (i) { s += '<rect x="' + (px[i] - 1) + '" y="0" width="' + (P + 2) + '" height="' + (yBody + 1) + '" fill="' + a.acc + '"/>'; });
+    s += poster(px[0], yBody, st, a, bgc);
+    s += circleSide(px[1], yBody, st, a, bgc);
+    s += poster(px[2], yBody, st, a, bgc);
+    s += infoSide(px[3], yBody, st, a, bgc);
+    s += topFlap(px[0], yTop, st, a, "MAHAKARYA STUDIO");
+    s += topFlap(px[2], yTop, st, a, "BUKA PERLAHAN · BAGIAN DIKEMAS TERPISAH");
+    s += plainFlap(px[1], yTop, "MAHA KARYA STUDIO", false, a.acc) + plainFlap(px[3], yTop, "MAHA KARYA STUDIO", false, a.acc);
+    [0, 1, 2, 3].forEach(function (i) { s += plainFlap(px[i], yBot, "BAWAH", true, a.acc); });
+    return s;
+  }
+
+  function flatSVG(st, withDie, id) {
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + " " + H + '" width="' + W + 'mm" height="' + H + 'mm"' + (id ? ' id="' + id + '"' : "") + "><title>Kotak 25 - " + lampLabel(st.no) + " " + esc(st.name) + "</title><g id=\"artwork\">" + art(st) + "</g>" + (withDie ? dieline() : "") + "</svg>";
+  }
+
+  function isoSVG(st) {
+    var k = 0.8660254;
+    function face(m, vx, vy, vw, vh, shade) {
+      return '<g transform="matrix(' + m.join(",") + ')"><svg x="0" y="0" width="' + vw + '" height="' + vh + '" viewBox="' + vx + " " + vy + " " + vw + " " + vh + '" overflow="hidden"><use href="#iso-art"/></svg>' + (shade ? '<rect width="' + vw + '" height="' + vh + '" fill="' + shade + '"/>' : "") + "</g>";
+    }
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 493 600" role="img" aria-label="Pratinjau kotak terlipat, ' + esc(st.name) + '">';
+    s += '<defs><g id="iso-art">' + art(st) + "</g></defs>";
+    s += '<ellipse cx="216" cy="515" rx="230" ry="26" fill="rgba(0,0,0,.14)"/>';
+    s += face([k, 0.5, 0, 1, 0, 125], px[0], yBody, P, P, null);
+    s += face([k, -0.5, 0, 1, 216.5, 250], px[1], yBody, P, P, "rgba(0,0,0,.08)");
+    s += face([k, 0.5, -k, 0.5, 108.25, 62.5], px[0], yTop, P, F, null);
+    s += face([-k, -0.5, k, -0.5, 324.75, 187.5], px[2], yTop, P, F, null);
+    s += '<path d="M0 125 L216.5 250 L433 125 M216.5 250 L216.5 500" stroke="rgba(0,0,0,.2)" stroke-width="0.6" fill="none"/></svg>';
+    return s;
+  }
+
+  // Tata letak setelah huruf dimuat: ukuran nama + strip, bungkus paragraf
+  function layout(root) {
+    var out = { names: [], wraps: [] };
+    root.querySelectorAll("g.bn").forEach(function (g) {
+      var t = g.querySelector(".bn-t"), maxW = +g.dataset.maxw, maxFs = +g.dataset.maxfs, cx = +g.dataset.cx;
+      t.setAttribute("font-size", maxFs);
+      var bb = t.getBBox(), fs = maxFs, dash = maxFs * 0.42, gap = maxFs * 0.16;
+      var total = bb.width + 2 * (dash + gap);
+      if (total > maxW) { fs = maxFs * maxW / total; t.setAttribute("font-size", fs.toFixed(2)); t.setAttribute("stroke-width", (fs * 0.085).toFixed(2)); }
+      out.names.push(placeDashes(g, fs));
+    });
+    root.querySelectorAll("text.wrap").forEach(function (t) {
+      var words = t.textContent.split(" "), maxW = +t.dataset.maxw, x = t.dataset.x, y = +t.dataset.y, lh = +t.dataset.lh, line = [], rows = [];
+      t.textContent = "";
+      var probe = document.createElementNS("http://www.w3.org/2000/svg", "tspan"); t.appendChild(probe);
+      words.forEach(function (w) {
+        probe.textContent = line.concat(w).join(" ");
+        if (probe.getComputedTextLength() > maxW && line.length) { rows.push(line.join(" ")); line = [w]; } else line.push(w);
+      });
+      rows.push(line.join(" "));
+      t.innerHTML = rows.map(function (r, i) { return '<tspan x="' + x + '" y="' + (y + i * lh) + '">' + esc(r) + "</tspan>"; }).join("");
+      var bx = t.previousElementSibling, bh = (rows.length * lh + 6.5).toFixed(2);
+      if (bx && bx.classList.contains("wrapbox")) bx.setAttribute("height", bh);
+      out.wraps.push([t.innerHTML, bh]);
+    });
+    return out;
+  }
+  function placeDashes(g, fs) {
+    var t = g.querySelector(".bn-t"), bb = t.getBBox(), sw = fs * 0.085;
+    var dash = fs * 0.42, gap = fs * 0.16, th = fs * 0.15, midY = bb.y + bb.height * 0.56;
+    var l = g.querySelector(".bn-l"), r = g.querySelector(".bn-r");
+    var left = bb.x - sw / 2 - gap - dash, right = bb.x + bb.width + sw / 2 + gap;
+    [[l, left], [r, right]].forEach(function (p) { p[0].setAttribute("x", p[1].toFixed(2)); p[0].setAttribute("y", (midY - th / 2).toFixed(2)); p[0].setAttribute("width", dash.toFixed(2)); p[0].setAttribute("height", th.toFixed(2)); p[0].setAttribute("rx", (th / 2).toFixed(2)); });
+    return [t.getAttribute("font-size"), t.getAttribute("stroke-width"), l.getAttribute("x"), l.getAttribute("y"), r.getAttribute("x"), l.getAttribute("width"), l.getAttribute("height")];
+  }
+  function applyLayout(root, L) {
+    root.querySelectorAll("g.bn").forEach(function (g, i) {
+      var v = L.names[i]; if (!v) return;
+      var t = g.querySelector(".bn-t"), l = g.querySelector(".bn-l"), r = g.querySelector(".bn-r");
+      t.setAttribute("font-size", v[0]); t.setAttribute("stroke-width", v[1]);
+      [[l, v[2]], [r, v[4]]].forEach(function (p) { p[0].setAttribute("x", p[1]); p[0].setAttribute("y", v[3]); p[0].setAttribute("width", v[5]); p[0].setAttribute("height", v[6]); p[0].setAttribute("rx", (v[6] / 2)); });
+    });
+    root.querySelectorAll("text.wrap").forEach(function (t, i) {
+      if (!L.wraps[i]) return;
+      t.innerHTML = L.wraps[i][0];
+      var bx = t.previousElementSibling; if (bx && bx.classList.contains("wrapbox")) bx.setAttribute("height", L.wraps[i][1]);
+    });
+  }
+
+  function render() {
+    uid = 0;
+    if (mode) {
+      document.body.classList.add("is-print");
+      var fh = document.getElementById("flat-host");
+      fh.innerHTML = flatSVG(state, mode === "proof", "flat");
+      layout(fh);
+      return;
+    }
+    var host = document.getElementById("flat-host-preview");
+    host.innerHTML = flatSVG(state, state.dieline, "flat");
+    var L = layout(host);
+    var iso = document.getElementById("iso-host");
+    iso.innerHTML = isoSVG(state);
+    applyLayout(iso, L);
+    document.querySelectorAll("#chips .chip").forEach(function (c) { c.setAttribute("aria-pressed", String(c.dataset.name === state.name && c.dataset.no === state.no)); });
+    document.querySelectorAll("#acc .chip").forEach(function (c) { c.setAttribute("aria-pressed", String(c.dataset.k === state.acc)); });
+    document.querySelectorAll("#bg .chip").forEach(function (c) { c.setAttribute("aria-pressed", String(c.dataset.k === state.bg)); });
+    var ni = document.getElementById("nama"), no = document.getElementById("no");
+    if (document.activeElement !== ni) ni.value = state.name;
+    if (document.activeElement !== no) no.value = state.no;
+  }
+
+  var dlApi = null;
+  function download(withDie) {
+    var host = document.createElement("div");
+    host.style.cssText = "position:absolute;left:-99999px;top:0;width:1045px";
+    host.innerHTML = flatSVG(state, withDie);
+    document.body.appendChild(host);
+    layout(host);
+    var svg = '<?xml version="1.0" encoding="UTF-8"?>\n' + host.innerHTML;
+    host.remove();
+    var slug = (state.no ? "lamp-" + state.no + "-" : "") + (state.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "kotak");
+    var filename = "kotak-25-" + slug + "-" + state.acc + (withDie ? "-dieline" : "") + ".svg";
+    if (window.claude && window.claude.use) { if (dlApi) dlApi.save({ filename: filename, data: svg }).catch(function () {}); return; }
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+    a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  if (!mode) {
+    var chips = document.getElementById("chips");
+    LAMPS.forEach(function (l) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.dataset.name = l[0]; b.dataset.no = l[1];
+      var sm = document.createElement("small"); sm.textContent = l[1] || "C";
+      b.appendChild(sm); b.appendChild(document.createTextNode(l[0]));
+      b.addEventListener("click", function () { state.name = l[0]; state.no = l[1]; render(); });
+      chips.appendChild(b);
+    });
+    function opt(hostId, obj, key) {
+      var h = document.getElementById(hostId);
+      Object.keys(obj).forEach(function (k) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.dataset.k = k; b.textContent = obj[k].name;
+        b.addEventListener("click", function () { state[key] = k; render(); }); h.appendChild(b);
+      });
+    }
+    opt("acc", ACCENTS, "acc"); opt("bg", BGS, "bg");
+    document.getElementById("nama").addEventListener("input", function (e) { state.name = e.target.value.trim() || "Dhiyanra"; render(); });
+    document.getElementById("no").addEventListener("input", function (e) { state.no = e.target.value.trim(); render(); });
+    document.getElementById("dl").addEventListener("change", function (e) { state.dieline = e.target.checked; render(); });
+    document.getElementById("dl-svg").addEventListener("click", function () { download(false); });
+    document.getElementById("dl-svg-proof").addEventListener("click", function () { download(true); });
+    if (window.claude && window.claude.use) {
+      document.getElementById("dl-svg").hidden = true; document.getElementById("dl-svg-proof").hidden = true;
+      window.claude.use("downloads").then(function (api) { dlApi = api; if (api) { document.getElementById("dl-svg").hidden = false; document.getElementById("dl-svg-proof").hidden = false; } }).catch(function () {});
+    }
+  }
+  render();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { render(); document.documentElement.setAttribute("data-ready", "1"); });
+  else document.documentElement.setAttribute("data-ready", "1");
+})();
+</script>
+</body>
+</html>
