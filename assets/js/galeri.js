@@ -86,19 +86,6 @@ window.MKS_GALERI = {
       height: 15,
       views: [{ file: "rusa-siang", label: "Siang" }, { file: "rusa-malam", label: "Malam" }],
     },
-    {
-      id: "kubah",
-      name: "Lampu Tidur Kubah",
-      badge: "Baru",
-      tagline: "Lampu malam tanpa kabel, cahaya amber redup.",
-      story: "Kap kubah krem dengan garis lapisan halus di atas alas sage yang membulat, tanpa sudut tajam. Tinggi sekitar 14 cm, cukup redup untuk menyusui malam hari.",
-      colors: [{ name: "Krem", hex: "#efe3cb" }, { name: "Sage", hex: "#9fb8a3" }],
-      parts: ["Kap kubah, krem", "Alas membulat dengan tombol, sage"],
-      room: "Kamar bayi · rak dinding",
-      price: null,
-      height: 14,
-      views: [{ file: "kubah-malam", label: "Malam" }],
-    },
   ],
 };
 

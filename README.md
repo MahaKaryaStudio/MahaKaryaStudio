@@ -21,7 +21,7 @@ Keputusan harga & produk (dari riset pasar di `reports/`, ringkasnya):
 
 ## Galeri produk (`#galeri`)
 
-Lampu jadi: Dhiyanra, Claretta, Dayanara (id file lama: tetes, berlian, pilin) plus desain baru Mama Kyra, Aca, Lampu Tidur Rusa, Lampu Tidur Kubah (item dengan `views`, file `assets/img/produk/<file>.jpg`) dengan foto studio, kamar, ruang tamu, dan video, di antara bagian "Kenapa rakitan" dan "Lima edisi". Data (nama, cerita, warna, bagian, harga, tinggi) dan catatan visualisasi ada di atas `assets/js/galeri.js`; media di `assets/img/produk/` (foto 1080×1350 + versi `-kecil`, video 540×960 tanpa suara + poster). Ganti file dengan nama yang sama untuk memperbarui foto. Sumber asli: folder Google Drive pemilik (PNG 2048 px, MP4 720×1280).
+Lampu jadi: Dhiyanra, Claretta, Dayanara (id file lama: tetes, berlian, pilin) plus desain baru Mama Kyra, Aca, Lampu Tidur Rusa (item dengan `views`, file `assets/img/produk/<file>.jpg`) dengan foto studio, kamar, ruang tamu, dan video, di antara bagian "Kenapa rakitan" dan "Lima edisi". Data (nama, cerita, warna, bagian, harga, tinggi) dan catatan visualisasi ada di atas `assets/js/galeri.js`; media di `assets/img/produk/` (foto 1080×1350 + versi `-kecil`, video 540×960 tanpa suara + poster). Ganti file dengan nama yang sama untuk memperbarui foto. Sumber asli: folder Google Drive pemilik (PNG 2048 px, MP4 720×1280).
 
 ## Gambar bagian & edisi lampu rakitan
 

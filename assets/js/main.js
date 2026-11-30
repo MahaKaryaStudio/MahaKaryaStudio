@@ -60,7 +60,8 @@
   /* ---------- Catalog ---------- */
   let filter = "all";
   const filtersEl = $("[data-filters]");
-  filtersEl.innerHTML = CATEGORIES.map(
+  // Kategori tanpa produk tidak ditampilkan sebagai filter
+  filtersEl.innerHTML = CATEGORIES.filter((c) => c.id === "all" || P.some((p) => p.category === c.id)).map(
     (c) => `<button role="tab" class="chip${c.id === filter ? " is-active" : ""}" aria-selected="${c.id === filter}" data-cat="${c.id}">${c.label}</button>`
   ).join("");
   filtersEl.addEventListener("click", (e) => {
