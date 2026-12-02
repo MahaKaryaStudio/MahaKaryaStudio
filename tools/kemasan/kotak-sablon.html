@@ -129,6 +129,17 @@
     <div class="card scroll"><p class="label" style="margin:0 0 8px" id="flat-label">Bentangan</p><div id="flat"></div>
       <div class="legend"><span><i></i>Potong</span><span><i class="d"></i>Lipat</span></div></div>
   </div>
+  <div class="g2 g2--even" style="margin-top:16px">
+    <div class="card">
+      <div class="bar" style="justify-content:space-between;align-items:center;margin-bottom:8px"><p class="label" style="margin:0">Sablon 1 · sisi depan</p><button class="btn btn--ghost" id="dl-film1" type="button">Unduh film 1</button></div>
+      <div id="detail1"></div>
+    </div>
+    <div class="card">
+      <div class="bar" style="justify-content:space-between;align-items:center;margin-bottom:8px"><p class="label" style="margin:0">Sablon 2 · sisi samping kanan</p><button class="btn btn--ghost" id="dl-film2" type="button">Unduh film 2</button></div>
+      <div id="detail2"></div>
+    </div>
+  </div>
+  <p class="sub" style="margin-top:10px;font-size:14px">Film = gambar hitam pejal di atas putih, skala 1:1, dengan tanda register dan tanda sudut panel. Itu yang diberikan ke tukang sablon untuk membuat screen; warna tinta dipilih saat menyablon.</p>
   <div class="card" style="margin-top:16px">
     <h3>Catatan untuk sablon</h3>
     <ul class="notes">
@@ -415,6 +426,30 @@
     if (withBg) s += '<rect width="' + g.W + '" height="' + g.Hh + '" fill="' + KRAFT + '"/>';
     return s + panel(g, 0, front(ink, state.name)) + panel(g, 1, side(ink));
   }
+  // Detail satu sisi sablon. film = true: hitam pejal di atas putih + tanda register (untuk afdruk screen);
+  // film = false: tinta di atas kraft (pratinjau). Ukuran gambar = panel + margin 15 mm.
+  function filmSVG(d, i, film) {
+    var g = geo(d), M = 15, W = g.S + M * 2, Hh = g.H + M * 2 + (film ? 10 : 0), ink = film ? "#000000" : INKS[state.ink][1];
+    var sc = Math.min(g.S, g.H) / 250, ox = M + (g.S - 250 * sc) / 2, oy = M + (g.H - 250 * sc) / 2;
+    var saveK = KRAFT; if (film) KRAFT = "#ffffff";
+    var body = i === 0 ? front(ink, state.name) : side(ink);
+    KRAFT = saveK;
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + " " + Hh + '" width="' + W + 'mm" height="' + Hh + 'mm"><title>Sablon ' + (i + 1) + "</title>";
+    s += '<rect width="' + W + '" height="' + Hh + '" fill="' + (film ? "#fff" : "#efe7da") + '"/>';
+    s += '<rect x="' + M + '" y="' + M + '" width="' + g.S + '" height="' + g.H + '" fill="' + (film ? "#fff" : KRAFT) + '"' + (film ? "" : ' stroke="rgba(0,0,0,.25)" stroke-width="0.4"') + "/>";
+    s += '<g transform="translate(' + ox.toFixed(2) + "," + oy.toFixed(2) + ") scale(" + sc.toFixed(4) + ')">' + body + "</g>";
+    if (film) {
+      var k = 'stroke="#000" stroke-width="0.3" fill="none"', x1 = M, x2 = M + g.S, y1 = M, y2 = M + g.H;
+      [[x1, y1, -1, -1], [x2, y1, 1, -1], [x1, y2, -1, 1], [x2, y2, 1, 1]].forEach(function (c) { // tanda sudut panel
+        s += '<path d="M' + (c[0] + c[2] * 3) + " " + c[1] + " h" + (c[2] * 9) + " M" + c[0] + " " + (c[1] + c[3] * 3) + " v" + (c[3] * 9) + '" ' + k + "/>";
+      });
+      [[W / 2, 7], [W / 2, y2 + 8], [7, M + g.H / 2], [W - 7, M + g.H / 2]].forEach(function (c) { // tanda register
+        s += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="2.4" ' + k + '/><path d="M' + (c[0] - 4.5) + " " + c[1] + " h9 M" + c[0] + " " + (c[1] - 4.5) + ' v9" ' + k + "/>";
+      });
+      s += txt(M, Hh - 3.5, "MahaKarya Studio · SABLON " + (i + 1) + " dari 2 · " + (i === 0 ? "sisi DEPAN" : "sisi SAMPING KANAN") + " · panel " + g.S + " × " + g.H + " mm · 1 warna · skala 1:1 · tanda sudut = tepi panel (garis lipat)", { ff: MONO, fs: 3.2, fill: "#000" });
+    }
+    return s + "</svg>";
+  }
   function outline(g) {
     var px = g.px, S = g.S, d = "M" + px[0] + " " + g.yBody, i, xa, xb;
     for (i = 0; i < 4; i++) { xa = px[i] + (i === 0 ? 0 : SLOT); xb = px[i] + S - (i === 3 ? 0 : SLOT); d += " L" + xa + " " + g.yBody + " L" + xa + " " + g.yTop + " L" + xb + " " + g.yTop + " L" + xb + " " + g.yBody; }
@@ -498,7 +533,7 @@
     if (mode) {
       document.body.classList.add("is-print");
       var host = document.getElementById("print-host");
-      host.innerHTML = doc === "sekat" ? sekatSVG(d) : flatSVG(d, doc === "kotak-garis");
+      host.innerHTML = doc === "sekat" ? sekatSVG(d) : doc === "film1" ? filmSVG(d, 0, true) : doc === "film2" ? filmSVG(d, 1, true) : doc === "detail1" ? filmSVG(d, 0, false) : doc === "detail2" ? filmSVG(d, 1, false) : flatSVG(d, doc === "kotak-garis");
       fitNames(host);
       var sv = host.querySelector("svg"); document.documentElement.dataset.w = sv.getAttribute("width"); document.documentElement.dataset.h = sv.getAttribute("height");
       return;
@@ -510,6 +545,7 @@
     document.getElementById("sekat").innerHTML = sekatSVG(d);
     var flat = document.getElementById("flat"); flat.innerHTML = flatSVG(d, true);
     var sizes = fitNames(flat);
+    [0, 1].forEach(function (i) { var h = document.getElementById("detail" + (i + 1)); h.innerHTML = filmSVG(d, i, false); fitNames(h); });
     var iso = document.getElementById("iso"); iso.innerHTML = isoSVG(d);
     iso.querySelectorAll("text.nm").forEach(function (t, i) { if (sizes[i]) t.setAttribute("font-size", sizes[i]); });
     var g = geo(d);
@@ -522,6 +558,9 @@
     var svg = '<?xml version="1.0" encoding="UTF-8"?>\n' + svgMarkup;
     if (window.claude && window.claude.use) { if (dlApi) dlApi.save({ filename: filename, data: svg }).catch(function () {}); return; }
     var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })); a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+  }
+  function fittedFilm(i) {
+    var h = document.createElement("div"); h.style.cssText = "position:absolute;left:-99999px;top:0;width:600px"; h.innerHTML = filmSVG(current(), i, true); document.body.appendChild(h); fitNames(h); var m = h.innerHTML; h.remove(); return m;
   }
   function fittedFlat(withDie) {
     var h = document.createElement("div"); h.style.cssText = "position:absolute;left:-99999px;top:0;width:1000px"; h.innerHTML = flatSVG(current(), withDie); document.body.appendChild(h); fitNames(h); var m = h.innerHTML; h.remove(); return m;
@@ -548,9 +587,11 @@
     var nm = function () { return state.name ? "-" + state.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") : "-tanpa-nama"; };
     document.getElementById("dl-kotak").addEventListener("click", function () { save("kotak-sablon-" + slug() + nm() + ".svg", fittedFlat(false)); });
     document.getElementById("dl-kotak-garis").addEventListener("click", function () { save("kotak-sablon-" + slug() + nm() + "-garis.svg", fittedFlat(true)); });
+    document.getElementById("dl-film1").addEventListener("click", function () { save("sablon-1-depan" + nm() + "-film.svg", fittedFilm(0)); });
+    document.getElementById("dl-film2").addEventListener("click", function () { save("sablon-2-samping-kanan-film.svg", fittedFilm(1)); });
     document.getElementById("dl-sekat").addEventListener("click", function () { save("sekat-" + current().id + "-" + slug() + ".svg", sekatSVG(current())); });
     if (window.claude && window.claude.use) {
-      var btns = ["dl-kotak", "dl-kotak-garis", "dl-sekat"].map(function (i) { return document.getElementById(i); });
+      var btns = ["dl-kotak", "dl-kotak-garis", "dl-sekat", "dl-film1", "dl-film2"].map(function (i) { return document.getElementById(i); });
       btns.forEach(function (b) { b.hidden = true; });
       window.claude.use("downloads").then(function (api) { dlApi = api; if (api) btns.forEach(function (b) { b.hidden = false; }); }).catch(function () {});
     }
