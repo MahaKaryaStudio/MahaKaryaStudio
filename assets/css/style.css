@@ -328,3 +328,21 @@ html.motion-off .final__stage { --dim: 1 !important; }
   .nav__inner > .btn, .nav__inner > .cart-btn { margin-left: auto; }
   .nav:not(.nav--float) .nav__inner { gap: 12px; }
 }
+
+/* ---------- Galeri: strip geser, tanpa gerak (aturan: tanpa stagger/loop/reveal) ---------- */
+.galeri__il { margin-top: 8px; }
+.galeri__strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(72vw, 320px);
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  padding: 24px max(var(--page-margin), (100% - var(--container)) / 2) 8px;
+  scroll-padding-inline: max(var(--page-margin), (100% - var(--container)) / 2);
+}
+.galeri__strip:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.galeri__item { position: relative; margin: 0; scroll-snap-align: start; }
+.galeri__item img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-tile); background: var(--paper-2); }
+.galeri__pill { position: absolute; left: 12px; top: 12px; }
