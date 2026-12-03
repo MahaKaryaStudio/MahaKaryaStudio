@@ -346,3 +346,5 @@ html.motion-off .final__stage { --dim: 1 !important; }
 .galeri__item { position: relative; margin: 0; scroll-snap-align: start; }
 .galeri__item img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-tile); background: var(--paper-2); }
 .galeri__pill { position: absolute; left: 12px; top: 12px; }
+.galeri__strip--video { grid-auto-columns: min(60vw, 260px); }
+.galeri__item video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: var(--r-tile); background: var(--paper-2); }
